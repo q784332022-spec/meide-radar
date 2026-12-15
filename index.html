@@ -267,10 +267,20 @@
   renderLaws();
 
   // ---- 來源 ----
+  // 雲端主機的系統訊息是英文，一律換成中文
+  function reason(e) {
+    e = String(e || '');
+    if (/[\u4e00-\u9fff]/.test(e)) return e;
+    if (/timed? ?out/i.test(e)) return '連線逾時';
+    if (/40[13]|forbidden|unauthorized/i.test(e)) return '網站拒絕連線';
+    if (/429|too many/i.test(e)) return '查詢太頻繁，網站暫時不提供';
+    if (/404|not found/i.test(e)) return '找不到網頁';
+    return '連線失敗';
+  }
   var src = arr(D.sources), bad = src.filter(function (s) { return !s.ok; }).length;
   $('srcsum').textContent = '資料來源 ' + src.length + ' 個' + (bad ? '，其中 ' + bad + ' 個今天沒抓到' : '，今天都正常');
   src.forEach(function (s) {
-    $('sources').appendChild(el('li', s.ok ? '' : 'bad', s.name + '：' + (s.ok ? '讀到 ' + s.read + ' 則，留下 ' + s.kept + ' 則' : '沒抓到（' + s.error + '）' + (s.lastOk ? '，上次成功 ' + full(s.lastOk) : ''))));
+    $('sources').appendChild(el('li', s.ok ? '' : 'bad', s.name + '：' + (s.ok ? '讀到 ' + s.read + ' 則，留下 ' + s.kept + ' 則' : '沒抓到（' + reason(s.error) + '）' + (s.lastOk ? '，上次成功 ' + full(s.lastOk) : ''))));
   });
 })();
 </script>
