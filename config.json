@@ -18,6 +18,7 @@
     { "id": "tibs", "name": "台北國際烘焙暨設備展", "type": "tibs", "url": "https://www.tibs.org.tw/exhibitor.asp" },
     { "id": "g-sme", "name": "中小及新創企業署（經 Google 新聞）", "type": "gnews", "query": "site:sme.gov.tw 補助 when:30d" },
     { "id": "g-tycg", "name": "桃園市府各局處（經 Google 新聞）", "type": "gnews", "query": "site:tycg.gov.tw (伴手禮 OR 觀光工廠 OR 中小企業 OR 參展) when:60d" },
+    { "id": "g-afa", "name": "農糧署米食雜糧活動（新聞）", "type": "gnews", "query": "農糧署 (米食 OR 米穀粉 OR 國產雜糧 OR 烘焙) (補助 OR 競賽 OR 評選 OR 報名) when:60d" },
     { "id": "g-contest", "name": "糕餅伴手禮比賽（新聞）", "type": "gnews", "query": "(糕餅 OR 伴手禮 OR 鳳梨酥 OR 月餅) (報名 OR 徵件 OR 評選 OR 評鑑) when:60d" },
     { "id": "g-expo", "name": "食品烘焙展覽（新聞）", "type": "gnews", "query": "(烘焙展 OR 食品展 OR 伴手禮展) (參展 OR 徵展 OR 報名) when:60d" },
     { "id": "g-shop", "name": "美德糕餅舖報導（新聞）", "type": "gnews", "query": "\"美德糕餅舖\"", "kind": "店家報導" }

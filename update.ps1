@@ -27,7 +27,23 @@ $cities    = '臺北市','台北市','新北','臺中','台中','臺南','台南
 
 # 市府網站偶爾會傳到一半就停住。Invoke-WebRequest 的逾時管不到這種情況，
 # 所以自己設定讀取逾時，最多試 5 次；被拒絕（4xx）就不重試。
+# 整個網站都連不上時，之後同網站的網頁只試 1 次，免得拖很久。
+# GitHub 主機上另有 Git 附的 curl（加密連線方式不同），連線被切斷時改用它試一次。
+$deadHosts = @{}; $altHosts = @{}; $altCurl = "$env:ProgramFiles\Git\mingw64\bin\curl.exe"
+function Get-PageAlt([string]$url) {
+  if (-not (Test-Path $altCurl)) { return $null }
+  $tmp = [IO.Path]::GetTempFileName()
+  try {
+    $env:CURL_SSL_BACKEND = 'openssl'
+    & $altCurl -s -f -L --compressed --max-time 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' -o $tmp ([uri]$url).AbsoluteUri
+    if ($LASTEXITCODE -eq 0 -and (Get-Item $tmp).Length) { return $utf8.GetString([IO.File]::ReadAllBytes($tmp)).TrimStart([char]0xFEFF) }
+  } finally { Remove-Item $tmp -Force }
+  $null
+}
 function Get-Page([string]$url) {
+  $site = ([uri]$url).Host
+  if ($altHosts[$site]) { $alt = Get-PageAlt $url; if ($alt) { return $alt } }
+  $max = if ($deadHosts[$site]) { 1 } else { 5 }
   for ($try = 1; ; $try++) {
     $resp = $null
     try {
@@ -40,13 +56,22 @@ function Get-Page([string]$url) {
       $resp = $req.GetResponse()
       $ms = New-Object IO.MemoryStream
       $resp.GetResponseStream().CopyTo($ms)
+      $deadHosts.Remove($site)
       return $utf8.GetString($ms.ToArray()).TrimStart([char]0xFEFF)
     } catch {
       $inner = $_.Exception; while ($inner.InnerException) { $inner = $inner.InnerException }
       $code = 0
       if ($_.Exception.InnerException -is [Net.WebException] -and $_.Exception.InnerException.Response) { $code = [int]$_.Exception.InnerException.Response.StatusCode }
       if ($req) { $req.Abort() }
-      if ($try -ge 5 -or ($code -ge 400 -and $code -lt 500)) { throw $inner.Message }
+      if ($code -ge 400 -and $code -lt 500) { throw $inner.Message }
+      if ($try -ge $max) {
+        if (-not $deadHosts[$site]) {
+          $alt = Get-PageAlt $url
+          if ($alt) { $altHosts[$site] = 1; Write-Host "[改用備用連線] $site"; return $alt }
+        }
+        $deadHosts[$site] = 1
+        throw $inner.Message
+      }
       Start-Sleep (2 * $try)
     } finally { if ($resp) { $resp.Close() } }
   }
@@ -91,7 +116,8 @@ function Find-Deadline([string]$text, [string]$posted) {
     $cut = $after.IndexOfAny([char[]]"。；，,`n"); if ($cut -ge 0) { $after = $after.Substring(0, $cut) }
     $about = ($before + $after) -match '受理|申請|報名|收件|徵件|徵案|截止|即日起|公告日起|開放|投件|送件'
     $isEnd = ($before -match '(至|到|迄|~|～|－|–|—|截止日?期?[:：]?|於)\s*(民國)?\s*$') -or ($after -match '^\s*(\([^)]*\)|（[^）]*）)?[^前止]{0,12}(止|前|截止)')
-    if ($after -match '^\s*(\([^)]*\)|（[^）]*）)?\s*(起|至|到|~|～|－|–|—)') { continue }   # 這是區間的開始日 -match '辦理時間|執行期[間限]|計畫期[間程]|活動(時間|日期)|展出|暫停|施工'
+    if ($after -match '^\s*(\([^)]*\)|（[^）]*）)?\s*(起|至|到|~|～|－|–|—)') { continue }   # 這是區間的開始日
+    $notApply = $before -match '辦理時間|執行期[間限]|計畫期[間程]|活動(時間|日期)|展出|暫停|施工'
     if ($about -and $isEnd -and -not $notApply) { $found += $iso }
   }
   if ($found.Count) { $found[0] } else { $null }
