@@ -1,6 +1,7 @@
 {
   "shop": "美德糕餅舖",
   "homeCity": "桃園",
+  "site": "https://q784332022-spec.github.io/meide-radar/",
   "detailFetchLimit": 45,
   "keepDaysWithoutDeadline": 120,
   "sources": [
