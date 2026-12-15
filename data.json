@@ -1,6 +1,6 @@
 {
     "shop":  "美德糕餅舖",
-    "updated":  "2026-12-15T23:17:12",
+    "updated":  "2026-12-15T23:45:26",
     "items":  [
                   {
                       "title":  "【公告】「115年桃園市中小企業智慧製造補助計畫」12/10、12/17辦理線上說明會",
@@ -236,14 +236,37 @@
                       "baseline":  false
                   },
                   {
-                      "title":  "減碳期 - 中小企業減碳服務站 115年度「商業服務業系統節能專案補助」",
-                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvYXk4YUlkUXhjLXV1RnZWVE9pa0pENU4wN29ZSjI0OGpzR00zU0RXbEd2YjlrQzdDdjUyRndndjE4aDF5d3FUd3ZVOElrYm5UYUZYX2RZZkplLU9BSUVVSA?oc=5",
+                      "title":  "桃園市政府經濟發展局補助產業媒合會議及展覽活動計畫",
+                      "url":  "https://news.google.com/rss/articles/CBMicEFVX3lxTE03WEdLbW1ncUs5bWgta05pSk5Camk5YjFyTGFLLUtjbU5OeGxCRHFhczNEV0RBYVEtTHN5by1jdlM1LVV6d1F5dFlZZ3JPdzBmb2Y0RTlHQ1J6MkRIbG0ySXMyZmppdjE1SHV5RHIzQ1A?oc=5",
+                      "kind":  "補助",
+                      "source":  "新創圓夢網",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-11-19",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  3,
+                      "why":  [
+                                  "桃園"
+                              ],
+                      "detailRead":  true,
+                      "firstSeen":  "2026-12-15",
+                      "baseline":  false
+                  },
+                  {
+                      "title":  "115年度「商業服務業系統節能專案補助」",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XRkVDcVVZcVU1SVc4ZUZXaHZpU3FzMUxxSE04Vm9PcjdWeWtxZUJMVnRjUXNLTC1ObTVjUVQtam5NYWh6ekdiQUVwXzhwbmY1OFkyY1FmMVhjSy12WnFtcg?oc=5",
                       "kind":  "補助",
                       "source":  "經濟部中小及新創企業署",
                       "sourceId":  "g-sme",
                       "official":  true,
                       "viaNews":  true,
-                      "date":  "2026-12-11",
+                      "date":  "2026-12-10",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
@@ -445,23 +468,22 @@
                       "baseline":  true
                   },
                   {
-                      "title":  "116 年度桃園市政府經濟發展局獎勵中小企業參與工商展覽補助申請書(工商團體或自行組團適用)",
-                      "url":  "https://news.google.com/rss/articles/CBMiygJBVV95cUxQTlY2TWJ5eVdKUnZZWFpUZUFXVlFEeGVMMzlKcjFfa21kOU03cTBsWkVCUUxOc1FVWFB5MWJxUXpYeW10MzRyR1RkWU5ZQ1lMTnFTQzFVT3RNUU1FR011aEpEOUFEaE1TdDl4NVpBUm5mTmtmZzJQNmFoblB6UFJ4WWg1V0xSTnpQQVN1SExZWUNObHluWXJVQ0hvZExLTFBsbG1odjBXVW5pZkQ2Vkp4dmpNNnNhQlF2elZzREJLdEZQMW84M1Y3V3F1b3JRVTAtWHdLTjFqbl9xUmxkREJWb0hYaXVfVGNkTnlHcXFCWGp0ZUFvWFhLNkVnYTVxTWE4Z3l6XzgtQ01IdGRuTHd1NlFFNVhGOGlRQ2kwbFZzc01tRDMyVldwS1dVQW5KNDlTaS1ROE9obkhLTWRydW5zZ3oyUGdTaVZGZkE?oc=5",
+                      "title":  "減碳期 - 中小企業減碳服務站 115年度「商業服務業系統節能專案補助」",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvYXk4YUlkUXhjLXV1RnZWVE9pa0pENU4wN29ZSjI0OGpzR00zU0RXbEd2YjlrQzdDdjUyRndndjE4aDF5d3FUd3ZVOElrYm5UYUZYX2RZZkplLU9BSUVVSA?oc=5",
                       "kind":  "補助",
-                      "source":  "桃園市政府",
-                      "sourceId":  "g-tycg",
+                      "source":  "經濟部中小及新創企業署",
+                      "sourceId":  "g-sme",
                       "official":  true,
                       "viaNews":  true,
-                      "date":  "2026-12-15",
+                      "date":  "2026-12-11",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
                       "amount":  null,
                       "eligibility":  null,
                       "summary":  "",
-                      "score":  5,
+                      "score":  2,
                       "why":  [
-                                  "桃園",
                                   "中小企業／店家"
                               ],
                       "detailRead":  true,
@@ -493,45 +515,23 @@
                       "baseline":  true
                   },
                   {
-                      "title":  "桃園市政府經濟發展局補助產業媒合會議及展覽活動計畫",
-                      "url":  "https://news.google.com/rss/articles/CBMicEFVX3lxTE03WEdLbW1ncUs5bWgta05pSk5Camk5YjFyTGFLLUtjbU5OeGxCRHFhczNEV0RBYVEtTHN5by1jdlM1LVV6d1F5dFlZZ3JPdzBmb2Y0RTlHQ1J6MkRIbG0ySXMyZmppdjE1SHV5RHIzQ1A?oc=5",
+                      "title":  "116 年度桃園市政府經濟發展局獎勵中小企業參與工商展覽補助申請書(工商團體或自行組團適用)",
+                      "url":  "https://news.google.com/rss/articles/CBMiygJBVV95cUxQTlY2TWJ5eVdKUnZZWFpUZUFXVlFEeGVMMzlKcjFfa21kOU03cTBsWkVCUUxOc1FVWFB5MWJxUXpYeW10MzRyR1RkWU5ZQ1lMTnFTQzFVT3RNUU1FR011aEpEOUFEaE1TdDl4NVpBUm5mTmtmZzJQNmFoblB6UFJ4WWg1V0xSTnpQQVN1SExZWUNObHluWXJVQ0hvZExLTFBsbG1odjBXVW5pZkQ2Vkp4dmpNNnNhQlF2elZzREJLdEZQMW84M1Y3V3F1b3JRVTAtWHdLTjFqbl9xUmxkREJWb0hYaXVfVGNkTnlHcXFCWGp0ZUFvWFhLNkVnYTVxTWE4Z3l6XzgtQ01IdGRuTHd1NlFFNVhGOGlRQ2kwbFZzc01tRDMyVldwS1dVQW5KNDlTaS1ROE9obkhLTWRydW5zZ3oyUGdTaVZGZkE?oc=5",
                       "kind":  "補助",
-                      "source":  "新創圓夢網",
-                      "sourceId":  "g-sme",
+                      "source":  "桃園市政府",
+                      "sourceId":  "g-tycg",
                       "official":  true,
                       "viaNews":  true,
-                      "date":  "2026-11-19",
+                      "date":  "2026-12-15",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
                       "amount":  null,
                       "eligibility":  null,
                       "summary":  "",
-                      "score":  3,
+                      "score":  5,
                       "why":  [
-                                  "桃園"
-                              ],
-                      "detailRead":  true,
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  false
-                  },
-                  {
-                      "title":  "115年度「商業服務業系統節能專案補助」",
-                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XRkVDcVVZcVU1SVc4ZUZXaHZpU3FzMUxxSE04Vm9PcjdWeWtxZUJMVnRjUXNLTC1ObTVjUVQtam5NYWh6ekdiQUVwXzhwbmY1OFkyY1FmMVhjSy12WnFtcg?oc=5",
-                      "kind":  "補助",
-                      "source":  "經濟部中小及新創企業署",
-                      "sourceId":  "g-sme",
-                      "official":  true,
-                      "viaNews":  true,
-                      "date":  "2026-12-10",
-                      "deadline":  null,
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  2,
-                      "why":  [
+                                  "桃園",
                                   "中小企業／店家"
                               ],
                       "detailRead":  true,
@@ -547,7 +547,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "youth",
@@ -556,7 +556,7 @@
                         "read":  20,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "agri",
@@ -565,7 +565,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "sbir",
@@ -574,7 +574,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "sbir-other",
@@ -583,7 +583,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "aoc",
@@ -592,7 +592,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "aoc-news",
@@ -601,7 +601,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "ida",
@@ -610,7 +610,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "trade",
@@ -619,7 +619,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "trade-biz",
@@ -628,7 +628,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "afa",
@@ -646,16 +646,16 @@
                         "read":  1,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-sme",
                         "name":  "中小及新創企業署（經 Google 新聞）",
                         "ok":  true,
                         "read":  100,
-                        "kept":  3,
+                        "kept":  4,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-tycg",
@@ -664,7 +664,7 @@
                         "read":  100,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-afa",
@@ -673,7 +673,7 @@
                         "read":  23,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-contest",
@@ -682,25 +682,25 @@
                         "read":  43,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-expo",
                         "name":  "食品烘焙展覽（新聞）",
                         "ok":  true,
-                        "read":  39,
+                        "read":  38,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     },
                     {
                         "id":  "g-shop",
                         "name":  "美德糕餅舖報導（新聞）",
                         "ok":  true,
-                        "read":  12,
+                        "read":  13,
                         "kept":  5,
                         "error":  null,
-                        "lastOk":  "2026-12-15T23:17:12"
+                        "lastOk":  "2026-12-15T23:45:26"
                     }
                 ],
     "laws":  [
@@ -812,7 +812,7 @@
                      "date":  "2023-01-11",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -892,7 +892,7 @@
                      "date":  "2024-05-08",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -908,7 +908,7 @@
                      "date":  "2011-03-01",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -924,7 +924,7 @@
                      "date":  "2022-05-18",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -956,7 +956,7 @@
                      "date":  "2019-06-12",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -972,7 +972,7 @@
                      "date":  "2017-07-13",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -988,7 +988,7 @@
                      "date":  "2025-06-04",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1004,7 +1004,7 @@
                      "date":  "2026-01-05",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1036,7 +1036,7 @@
                      "date":  "2020-11-06",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1068,7 +1068,7 @@
                      "date":  "2018-10-03",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1116,7 +1116,7 @@
                      "date":  "2025-05-07",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1132,7 +1132,7 @@
                      "date":  "2020-10-06",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1148,7 +1148,7 @@
                      "date":  "2024-11-28",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1164,7 +1164,7 @@
                      "date":  "2026-02-03",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1196,7 +1196,7 @@
                      "date":  "2026-07-15",
                      "pending":  null,
                      "manual":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
