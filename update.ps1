@@ -15,11 +15,11 @@ $now   = Get-Date
 # ---------- 分類與相關度規則 ----------
 $reFood    = '糕餅|烘焙|食品|伴手禮|麵包|蛋糕|甜點|月餅|鳳梨酥|米食|米穀粉|國產雜糧|農產加工|餐飲'
 $reBiz     = '中小企業|中小型|小型企業|中小製造|服務業|觀光工廠|店家|參展|工商展覽|智慧製造|數位轉型|托育|僱用|微型企業'
-$reGrant   = '補助|獎助|獎勵|貸款|補貼|SBIR|SIIR|徵案|申請須知'
+$reGrant   = '補助|獎助|獎勵|貸款|補貼|SBIR|SIIR|徵案|申請須知|深度輔導'
 $reContest = '比賽|競賽|大賽|評選|評鑑|徵選|選拔|獎金|徵件|大賞|甄選|甄審'
 $reExpo    = '展覽|參展|展會|徵展|商展|食品展|烘焙展|博覽會|美食展|伴手禮展|設備展'
 $reResult  = '入選名單|核定名單|錄取|結果|得獎|獲獎|頒獎|揭曉|圓滿|落幕|奪|摘金|榮獲|榮奪|勇奪|摘下|獲選'
-$reDrop    = '徵才|職缺|天然災害|反傾銷|公示送達|聽證|公聽會|招標|停水|品種權|標售|會議紀錄|執行率|維護通知|年鑑|研討會論文|職場霸凌|職場案件|歷史區|公協會|馬拉松|旅展|上架'
+$reDrop    = '徵才|職缺|天然災害|反傾銷|公示送達|聽證|公聽會|招標|停水|品種權|標售|會議紀錄|執行率|維護通知|年鑑|研討會論文|職場霸凌|職場案件|歷史區|公協會|馬拉松|旅展|上架|檔期|預告|檢驗方法'
 $reAction  = '報名|徵件|徵展|徵選|徵求|招募|受理|申請|開放|即日起|截止'   # 新聞類要有「可以參加」的字眼才收
 $reOther   = '醫療|照護|護理|陶瓷|農機|農民|有機|原子能|傳統市集|市集品牌|攤|商圈|志工|公寓|老人|身心障礙|文學|漁|運動產業|半導體|機械|橡塑膠|無人機|苗木|車用|能源|大南方|農村|花卉'
 $reSchool  = '學生|高中|高職|科大|大學|師生|國中|技藝競賽|學術科'
@@ -29,6 +29,7 @@ $cities    = '臺北市','台北市','新北','臺中','台中','臺南','台南
 # 所以自己設定讀取逾時，最多試 5 次；被拒絕（4xx）就不重試。
 # 整個網站都連不上時，之後同網站的網頁只試 1 次，免得拖很久。
 # GitHub 主機上另有 Git 附的 curl（加密連線方式不同），連線被切斷時改用它試一次。
+$big5 = [Text.Encoding]::GetEncoding(950)
 $deadHosts = @{}; $altHosts = @{}; $altCurl = "$env:ProgramFiles\Git\mingw64\bin\curl.exe"
 function Get-PageAlt([string]$url) {
   if (-not (Test-Path $altCurl)) { return $null }
@@ -40,7 +41,7 @@ function Get-PageAlt([string]$url) {
   } finally { Remove-Item $tmp -Force }
   $null
 }
-function Get-Page([string]$url) {
+function Get-Page([string]$url, [Text.Encoding]$enc = $utf8) {
   $site = ([uri]$url).Host
   if ($altHosts[$site]) { $alt = Get-PageAlt $url; if ($alt) { return $alt } }
   $max = if ($deadHosts[$site]) { 1 } else { 5 }
@@ -57,7 +58,7 @@ function Get-Page([string]$url) {
       $ms = New-Object IO.MemoryStream
       $resp.GetResponseStream().CopyTo($ms)
       $deadHosts.Remove($site)
-      return $utf8.GetString($ms.ToArray()).TrimStart([char]0xFEFF)
+      return $enc.GetString($ms.ToArray()).TrimStart([char]0xFEFF)
     } catch {
       $inner = $_.Exception; while ($inner.InnerException) { $inner = $inner.InnerException }
       $code = 0
@@ -124,7 +125,7 @@ function Find-Deadline([string]$text, [string]$posted) {
 }
 
 function Find-Amount([string]$text) {
-  $num = '([\d,.]+\s*(?:億|萬|千)\s*元?)'
+  $num = '((?:[\d,.]+\s*(?:億|萬|千)\s*元?)|(?:[一二三四五六七八九十百]+\s*(?:億|萬)\s*元))'
   $m = [regex]::Match($text, "總獎金[^。；\n\d]{0,14}$num")
   if ($m.Success) { return '總獎金 ' + ($m.Groups[1].Value -replace '\s+', '') }
   $m = [regex]::Match($text, "(?:最高|上限)[^。；\n\d]{0,20}$num")
@@ -139,6 +140,28 @@ function Find-Eligibility([string]$text) {
   $v = $m.Groups[1].Value.Trim()
   if ($v -match '(下列|如下|條件|以下)[^。]{0,8}$') { $v = $m.Groups[2].Value.Trim() }
   if ($v) { $v -replace '^\s*[\(（][一1][\)）]\s*', '' } else { $null }
+}
+# 附件是長篇文件：去掉目錄，把被換行切斷的句子接回來，再找資格那一段
+function Join-DocLines([string]$text) {
+  $lines = $text -split "`n" | Where-Object { $_ -notmatch '\.{4,}|…{2,}' -and $_ -notmatch '^\s*\d{0,3}\s*$' }
+  [regex]::Replace(($lines -join "`n"), '\s*\n\s*(?![（(]?[一二三四五六七八九十\d]+[）)、.．]|[壹貳參肆伍陸柒捌玖拾]+、|➢|●|※)', '')
+}
+function Find-DocEligibility([string]$doc) {
+  $m = [regex]::Match($doc, '(?:申請資格|參選資格|參賽資格|報名資格|補助對象|申請對象)\s*[:：]?\s*\n\s*([^\n]{10,200})')
+  if (-not $m.Success) { return $null }
+  $v = ($m.Groups[1].Value -replace '^\s*[（(]?[一1][）)、.．]\s*', '').Trim()
+  if ($v.Length -gt 110) { $v = $v.Substring(0, 110) + '…' }
+  $v
+}
+# 從資格文字挑出能和店家條件比對的項目；挑不出來就不判斷
+function Find-Need([string]$who, $src) {
+  $need = [ordered]@{}; if (-not $who) { return $need }
+  if ($src.local -and $who -match '(登記|所在地|設籍)[^。；\n]{0,14}(本市|桃園市)') { $need.city = $cfg.homeCity + '市' }
+  if ($who -match '(?<!\d)(\d{2})\s*歲?(?:以上)?\s*(?:至|到|~|～|-|－)\s*(\d{2})\s*歲') { $need.age = @([int]$Matches[1], [int]$Matches[2]) }
+  if ($who -match '(設立|成立|登記)[^。；\n]{0,10}(未滿|未逾|不超過)\s*(\d{1,2})\s*年') { $need.maxYears = [int]$Matches[3] }
+  if ($who -match '中小企業認定標準|中小企業') { $need.sme = $true }
+  if ($who -match '實體(店面|門市)') { $need.store = $true }
+  $need
 }
 function New-Item2($src, $title, $url, $date, $text) {
   [pscustomobject]@{ title = ([Web.HttpUtility]::HtmlDecode($title) -replace '\s+', ' ').Trim(); url = $url; date = $date; text = $text; src = $src }
@@ -163,7 +186,7 @@ function Read-Source($src) {
     Start-Sleep 5
     return
   }
-  $raw = Get-Page $src.url
+  $raw = if ($src.type -eq 'roc') { Get-Page $src.url $big5 } else { Get-Page $src.url }
   $base = [uri]$src.url
   switch ($src.type) {
     'rss' {
@@ -195,6 +218,18 @@ function Read-Source($src) {
         New-Item2 $src $g[2].Value ([Web.HttpUtility]::HtmlDecode($g[1].Value)) (ConvertTo-IsoDate $g[3].Value $g[4].Value $g[5].Value) $null
       }
     }
+    'guild' {
+      foreach ($m in [regex]::Matches($raw, '(?s)<span[^>]*>(\d{4})-(\d\d)-(\d\d)</span>\s*<p[^>]*><a href="(bulletin_detail[^"]+)">(.*?)</a>')) {
+        $g = $m.Groups
+        New-Item2 $src ((ConvertTo-Plain $g[5].Value) -replace '^轉發\s*[:：]\s*', '') ([uri]::new($base, $g[4].Value).AbsoluteUri) "$($g[1].Value)-$($g[2].Value)-$($g[3].Value)" $null
+      }
+    }
+    'roc' {
+      # 糕餅公會全聯會：沒有公告日期，頁面是 Big5 編碼
+      foreach ($m in ([regex]::Matches($raw, "(?s)<a href='\?Ipg=32&showPg=(\d+)[^']*'[^>]*>(.*?)</a>") | Select-Object -First 30)) {
+        New-Item2 $src ((ConvertTo-Plain $m.Groups[2].Value) -replace '^【轉知】\s*', '' -replace '\s*[(（][^()（）]*(公會|協會|總會|學會|研究所|商業會|事務所|局|署|部)[)）]\s*$', '') "$($src.url)&showPg=$($m.Groups[1].Value)" $null $null
+      }
+    }
     'tibs' {
       $seen = @{}
       $clean = [regex]::Replace($raw, '(?s)<!--.*?-->', ' ')
@@ -211,6 +246,7 @@ function Read-Source($src) {
 function Get-Kind($title, $srcKind) {
   if ($srcKind) { return $srcKind }
   if ($title -match $reGrant)   { return '補助' }
+  if ($title -match '計畫' -and $title -match '徵件|徵選' -and $title -notmatch '賽|評選|評鑑|大賞|獎金') { return '補助' }
   if ($title -match $reContest) { return '比賽' }
   if ($title -match $reExpo)    { return '展覽' }
   $null
@@ -225,6 +261,7 @@ function Get-Relevance($it, $kind) {
   if ($t -match $reBiz)         { $score += 2; $why += '中小企業／店家' }
   elseif ($body -match '中小企業|商業服務業|服務業') { $score += 1; $why += '中小企業可看' }
   if ($t -match 'SBIR|SIIR')    { $score += 2 }
+  if ($it.src.guild)            { $score += 2; $why += '糕餅公會公告' }
   if ($t -match $reOther)       { $score -= 4 }
   if ($t -match '說明會|工作坊|課程|座談') { $score -= 1 }
   if ($t -notmatch $cfg.homeCity -and -not $it.src.local) {
@@ -234,6 +271,8 @@ function Get-Relevance($it, $kind) {
 }
 
 . "$PSScriptRoot\laws.ps1"
+. "$PSScriptRoot\attach.ps1"
+. "$PSScriptRoot\refine.ps1"
 
 # ---------- 讀上次結果 ----------
 $old = @{}; $firstRun = $true; $oldStatus = @{}
@@ -272,20 +311,23 @@ foreach ($src in $cfg.sources) {
       if ($titles[$key]) { continue }
 
       $prevItem = $old[$it.url]
-      $deadline = $null; $amount = $null; $who = $null
+      $deadline = $null; $amount = $null; $who = $null; $html = $null; $attach = $null; $need = $null
       if ($null -eq $it.text) {
         # 需要開公告內頁才知道截止日；之前讀過就沿用
-        if ($prevItem -and $prevItem.detailRead) {
+        if ($prevItem -and $prevItem.detailRead -and $null -ne $prevItem.attach) {
           $deadline = $prevItem.deadline; $amount = $prevItem.amount; $who = $prevItem.eligibility
           $it.text = [string]$prevItem.summary; $detail = $true
         } elseif ((Get-Relevance $it $kind).score -ge 1 -and $fetches -lt $cfg.detailFetchLimit) {
           $fetches++; $detail = $false
           try {
             Start-Sleep -Milliseconds 700
-            $h = Get-Page $it.url
+            $h = if ($src.type -eq 'roc') { Get-Page $it.url $big5 } else { Get-Page $it.url }
+            $html = $h
             $ix = $h.IndexOf('class="essay"'); if ($ix -gt 0) { $h = '<div ' + $h.Substring($ix) }
             $p = ConvertTo-Plain $h
-
+            # 公會網頁的內文夾在選單後面
+            if ($src.type -eq 'roc') { $ix = $p.IndexOf('ALL :'); if ($ix -ge 0) { $p = [regex]::Replace($p.Substring($ix), '^ALL : \d+\s*(\d+\s+)*', '') -replace '(?s)\s*住址：330045.*$', '' } }
+            if ($src.type -eq 'guild') { $p = ($p -replace '(文字介紹)+.*', ''); $ix = $p.LastIndexOf($it.title); if ($ix -ge 0) { $p = $p.Substring($ix) } }
             $it.text = $p; $detail = $true
           } catch { $it.text = '' }
         } else { $it.text = ''; $detail = $false }
@@ -297,20 +339,41 @@ foreach ($src in $cfg.sources) {
       }
       $rel = Get-Relevance $it $kind
       if (-not $isShop -and $rel.score -lt 2) { continue }
+      # 公會轉知的公告沒有日期，找不到截止日就無法判斷是否過期，不收
+      if ($src.type -eq 'roc' -and -not $deadline) { continue }
+      # 網頁沒寫清楚的，再讀附件補上（只讀政府網站的簡章、須知、要點）
+      if ($prevItem -and $null -ne $prevItem.attach) {
+        $attach = [bool]$prevItem.attach; $need = $prevItem.need
+        if (-not $deadline) { $deadline = $prevItem.deadline }; if (-not $amount) { $amount = $prevItem.amount }; if (-not $who) { $who = $prevItem.eligibility }
+      } elseif ($kind -in '補助', '比賽' -and $src.type -ne 'gnews' -and ([uri]$it.url).Host -match '\.gov\.tw$') {
+        $attach = $false
+        if ((-not $deadline -or -not $amount -or -not $who) -and -not ($deadline -and [datetime]$deadline -lt $today) -and ($html -or $fetches -lt $cfg.detailFetchLimit)) {
+          try {
+            if (-not $html) { $fetches++; $html = Get-Page $it.url }
+            $doc = Join-DocLines (Read-Attachments $html $it.url)
+            if ($doc) {
+              if (-not $deadline) { $deadline = Find-Deadline $doc $it.date; if ($deadline) { $attach = $true } }
+              if (-not $amount)   { $amount = Find-Amount $doc; if ($amount) { $attach = $true } }
+              if (-not $who)      { $who = Find-DocEligibility $doc; if ($who) { $attach = $true } }
+            }
+          } catch { Write-Host "[附件略過] $($it.title)：$($_.Exception.Message)"; $attach = $null }
+        }
+      } else { $attach = $false }
+      if ($null -eq $need) { $need = Find-Need $who $src }
       # 補助對象只限商圈組織等，店家不能自己申請
       if ($who -match '商圈組織|學校|農民團體|公所|公協會為限') { $rel.score = [Math]::Min($rel.score, 2) }
 
-      $sum = if ($src.type -in 'sbir', 'tibs') { '' } else { [string]$it.text -replace '\s+', ' ' }
+      $sum = if ($src.type -in 'sbir', 'tibs', 'guild') { '' } else { [string]$it.text -replace '\s+', ' ' }
       if ($sum.Length -gt 180) { $sum = $sum.Substring(0, 180) + '…' }
       $titles[$key] = 1
       $items[$it.url] = [ordered]@{
         title = $it.title; url = $it.url; kind = $kind
         source = $(if ($it.publisher) { $it.publisher } else { $src.name }); sourceId = $src.id
-        official = $(if ($src.type -eq 'gnews') { [bool]$it.official } else { $src.type -ne 'tibs' })
+        official = $(if ($src.type -eq 'gnews') { [bool]$it.official } else { $src.type -notin 'tibs', 'guild', 'roc' })
         viaNews = ($src.type -eq 'gnews')
         date = $it.date; deadline = $deadline; start = $null; end = $null
         amount = $amount; eligibility = $who; summary = $sum
-        score = $rel.score; why = $rel.why; detailRead = $detail
+        score = $rel.score; why = $rel.why; detailRead = $detail; attach = $attach; need = $need
         firstSeen = $(if ($prevItem) { $prevItem.firstSeen } else { $today.ToString('yyyy-MM-dd') })
         baseline = $(if ($prevItem) { [bool]$prevItem.baseline } else { $firstRun })
       }
@@ -343,6 +406,10 @@ foreach ($u in $old.Keys) {
   if ($ref.AddDays(14) -ge $today) { $items[$u] = $o }
 }
 
+# 合併同一計畫的多則公告，並套用人工核對過的資料
+$final = @(Merge-Related @($items.Values))
+$final = @(Add-Facts $final | Where-Object { -not $_.deadline -or [datetime]$_.deadline -ge $today.AddDays(-180) })   # 截止超過半年的舊案不列
+
 $prevLaws = if ($firstRun) { @() } else { $prev.laws }
 $laws = @(Update-Laws $prevLaws)
 try { $lawNews = @(Read-LawNews) } catch { Write-Output "[失敗] 法規消息：$($_.Exception.Message)"; $lawNews = if ($firstRun) { @() } else { @($prev.lawNews) } }
@@ -351,8 +418,9 @@ Write-Output ("法規：{0} 條，{1} 條讀取成功；法規消息 {2} 則" -f
 $okCount = @($status | Where-Object { $_.ok }).Count
 if ($okCount -eq 0) { Write-Output '所有來源都失敗（可能沒有網路），保留上次的資料。'; exit 1 }
 
-$data = [ordered]@{ shop = $cfg.shop; updated = $now.ToString('s'); items = @($items.Values); sources = $status; laws = $laws; lawNews = $lawNews }
+$data = [ordered]@{ shop = $cfg.shop; updated = $now.ToString('s'); items = $final; sources = $status; laws = $laws; lawNews = $lawNews
+  contests = @(Read-List 'contests.json'); checks = @(Read-List 'checks.json') }
 $json = $data | ConvertTo-Json -Depth 6
 [IO.File]::WriteAllText("$root\data.json", $json, $utf8)
 [IO.File]::WriteAllText("$root\data.js", "window.RADAR_DATA = $json;", $utf8)
-Write-Output "完成：共 $($items.Count) 則，$okCount/$($status.Count) 個來源成功。"
+Write-Output "完成：共 $($final.Count) 則，$okCount/$($status.Count) 個來源成功。"

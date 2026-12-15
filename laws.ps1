@@ -5,6 +5,7 @@ function ConvertFrom-RocText([string]$s) {
 }
 
 function Read-Law($law) {
+  $gazette = $null; $draft = @{}
   switch ($law.from) {
     'moj' {
       $url = "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=$($law.id)"
@@ -24,40 +25,45 @@ function Read-Law($law) {
       $pending = ConvertFrom-RocText ([regex]::Match($x, '尚未施行[^：]*施行日期：\s*民國\s*(\d+ 年 \d+ 月 \d+ 日)').Groups[1].Value)
       $org = '環境部'
     }
-    'fda' {
-      $url = "https://consumer.fda.gov.tw/Law/Detail.aspx?nodeID=518&lawid=$($law.id)"
-      $x = (ConvertTo-Plain (Get-Page $url)) -replace '\s+', ' '
-      $m = [regex]::Match($x, '(\d{4})/(\d\d)/(\d\d) 法規性質')
-      $name = $law.name; $label = '公告日期'; $org = '衛生福利部食品藥物管理署'; $pending = $null
-      $date = if ($m.Success) { ConvertTo-IsoDate $m.Groups[1].Value $m.Groups[2].Value $m.Groups[3].Value }
+    'gazette' {
+      # 食藥署的公告頁擋雲端主機或要驗證碼，改查行政院公報：同名規定最近一次訂定或修正
+      $url = $law.url; $name = $law.name; $label = '公告日期'; $org = '衛生福利部食品藥物管理署'; $pending = $null; $date = $null; $draft = $null
+      $h = Get-Page ('https://gazette.nat.gov.tw/egFront/advancedSearchResult.do?action=doQuery&log=advanced&condiLog=&chLog=&stLog=&keywords=' + [uri]::EscapeDataString(($law.name -split '、|及不得')[0]) + '&fields=title&logics=AND&keywords=&fields=title&logics=AND&keywords=&fields=title&orgName=&orgId=&styleL=&styleS=&category=&categorySub=&categoryCake=&categoryCakeSub1=&categoryCakeSub2=&categoryServ=&categoryServSub1=&categoryServSub2=&sVolum0=&sVolum1=&eVolum0=&eVolum1=&pubdateStart=&pubdateEnd=')
+      foreach ($m in [regex]::Matches($h, '(?s)<a title="([^"]*)"[^>]*href="detail\.do\?metaid=(\d+)[^"]*".*?<h4>\s*(\d{4}-\d\d-\d\d)')) {
+        $t = [Web.HttpUtility]::HtmlDecode($m.Groups[1].Value)
+        if (-not $t.Contains("「$($law.name)」")) { continue }
+        $d = $m.Groups[3].Value; $link = "https://gazette.nat.gov.tw/egFront/detail.do?metaid=$($m.Groups[2].Value)"
+        if ($t -match '預告') { if (-not $date -and -not $draft -and [datetime]$d -ge $today.AddYears(-2)) { $draft = @{ date = $d; url = $link } } ; continue }
+        if ($t -match '廢止') { continue }
+        if (-not $date -or $d -gt $date) { $date = $d; $gazette = $link }
+      }
     }
   }
   if (-not $date) { throw '找不到修正日期，頁面可能改版了' }
   if (-not $name) { $name = $law.name }
-  @{ url = $url; name = [Web.HttpUtility]::HtmlDecode($name).Trim(); label = $label; date = $date; org = $org; pending = $pending }
+  @{ url = $url; name = [Web.HttpUtility]::HtmlDecode($name).Trim(); label = $label; date = $date; org = $org; pending = $pending; gazette = $gazette; draftDate = $draft.date; draftUrl = $draft.url }
 }
 
 function Update-Laws($prevLaws) {
   $old = @{}; foreach ($l in @($prevLaws)) { if ($l) { $old[$l.key] = $l } }
+  $fields = 'url', 'name', 'label', 'date', 'org', 'pending', 'gazette', 'draftDate', 'draftUrl'
   $list = [IO.File]::ReadAllText("$root\laws.json", $utf8) | ConvertFrom-Json
   foreach ($law in $list) {
-    $key = if ($law.from -eq 'manual') { "manual:$($law.name)" } else { "$($law.from):$($law.id)" }
+    $key = if ($law.from -eq 'gazette') { "gazette:$($law.name)" } else { "$($law.from):$($law.id)" }
     $p = $old[$key]
     $r = [ordered]@{ key = $key; group = $law.group; name = $law.name; note = $law.note; named = [bool]$law.named
-      url = $law.url; org = $law.org; label = $null; date = $null; pending = $null; manual = ($law.from -eq 'manual'); ok = $true
+      url = $law.url; org = $law.org; label = $null; date = $null; pending = $null; gazette = $null; draftDate = $null; draftUrl = $null; captcha = [bool]$law.captcha; ok = $true
       changedOn = $(if ($p) { $p.changedOn } else { $null }); previousDate = $(if ($p) { $p.previousDate } else { $null }) }
-    if ($law.from -ne 'manual') {
-      try {
-        Start-Sleep -Milliseconds 600
-        $f = Read-Law $law
-        foreach ($k in 'url', 'name', 'label', 'date', 'org', 'pending') { $r[$k] = if ($f[$k]) { [string]$f[$k] } else { $null } }   # 空值要明確寫成 null，否則 JSON 會變成 {}
-        if ($p -and $p.date -and $p.date -ne $f.date) { $r.changedOn = $today.ToString('yyyy-MM-dd'); $r.previousDate = $p.date }
-      } catch {
-        $r.ok = $false
-        if ($p) { foreach ($k in 'url', 'name', 'label', 'date', 'org', 'pending') { $r[$k] = $p.$k } }
-        if (-not $r.url) { $r.url = switch ($law.from) { 'moj' { "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=$($law.id)" } 'moenv' { "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=$($law.id)" } default { "https://consumer.fda.gov.tw/Law/Detail.aspx?nodeID=518&lawid=$($law.id)" } } }
-        Write-Host "[失敗] 法規 $($law.name)：$($_.Exception.Message)"
-      }
+    try {
+      Start-Sleep -Milliseconds 600
+      $f = Read-Law $law
+      foreach ($k in $fields) { $r[$k] = if ($f[$k]) { [string]$f[$k] } else { $null } }   # 空值要明確寫成 null，否則 JSON 會變成 {}
+      if ($p -and $p.date -and $p.date -ne $f.date) { $r.changedOn = $today.ToString('yyyy-MM-dd'); $r.previousDate = $p.date }
+    } catch {
+      $r.ok = $false
+      if ($p) { foreach ($k in $fields) { $r[$k] = $p.$k } }
+      if (-not $r.url) { $r.url = switch ($law.from) { 'moj' { "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=$($law.id)" } 'moenv' { "https://oaout.moenv.gov.tw/law/LawContent.aspx?id=$($law.id)" } } }
+      Write-Host "[失敗] 法規 $($law.name)：$($_.Exception.Message)"
     }
     [pscustomobject]$r
   }

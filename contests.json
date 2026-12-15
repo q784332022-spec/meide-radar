@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pastry", "match": "臺灣餅|台灣餅", "kind": "比賽", "name": "臺灣餅甄選", "org": "經濟部商業發展署、全國商業總會",
+    "year": 2026, "openMonth": 2, "period": "2 月公告，4/15 截止", "prize": "晶鑽獎 3 件、銀鑽獎 5 件、佳作 10 件",
+    "who": "合法設立、完成食品業者登錄、有實體店面的糕餅業者", "need": { "registered": true, "store": true },
+    "tip": "每年主題不同。每家最多報 2 項產品，要附食品衛生安全檢驗證明，可以先送驗。有二代接班、在地食材等加分項目。",
+    "url": "https://www.aoc.gov.tw/showPublicAttach/445"
+  },
+  {
+    "id": "coach", "match": "糕餅業深度輔導", "kind": "補助", "name": "糕餅業深度輔導", "org": "經濟部商業發展署、中衛發展中心",
+    "year": 2026, "openMonth": 2, "period": "4/27 截止", "prize": "單一企業最高 15 萬元輔導資源；帶 3 家以上夥伴最高 100 萬元",
+    "who": "糕餅製造、批發零售或咖啡館，有實體店面的本國企業", "need": { "store": true },
+    "tip": "專門給糕餅業的輔導，可用在產品、環境、品牌轉型或海外拓展。",
+    "url": "https://www.aoc.gov.tw/showPublic/599"
+  },
+  {
+    "id": "taogold", "match": "桃金好禮|桃金好店|桃金獎", "kind": "比賽", "name": "桃園市桃金好禮／桃金好店", "org": "桃園市政府經濟發展局",
+    "year": 2026, "openMonth": 4, "period": "4/17 到 5/11", "prize": null,
+    "who": "好禮組：歷屆伴手禮相關得獎業者；好店組：歷屆桃金或金牌好店", "need": { "award": true },
+    "tip": "報名時要有得獎紀錄，過去的獎狀和證明可以先整理好。",
+    "url": "https://n.yam.com/Article/20260417583318"
+  },
+  {
+    "id": "top100", "match": "百大糕餅", "kind": "比賽", "name": "台灣百大糕餅伴手禮", "org": "糕餅商業同業公會全國聯合會",
+    "year": 2026, "openMonth": 5, "period": "6/3 中午截止", "prize": null,
+    "who": "詳見公會簡章", "need": {},
+    "tip": "採評鑑方式，自付費用 3,000 元。",
+    "url": "https://www.bakerytainan.org.tw/news_detail/31"
+  },
+  {
+    "id": "grain", "match": "國產雜糧.{0,4}烘焙", "kind": "比賽", "name": "國產雜糧創意烘焙競賽", "org": "農糧署、中華穀類食品工業技術研究所",
+    "year": 2026, "openMonth": 6, "period": "6/4 到 6/24", "prize": "每件獲獎產品 2 萬元",
+    "who": "有公司或商業登記，並有店面或其他銷售管道的烘焙業者", "need": {},
+    "tip": "分麵包類與點心伴手禮類，提出 2 款產品，國產雜糧要占產品總重 25% 以上。報名期只有約 3 週，配方要提早準備。",
+    "url": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=attention&id=98485"
+  },
+  {
+    "id": "green", "match": "綠意匠心", "kind": "比賽", "name": "綠意匠心評比大賞（環保包裝）", "org": "環境部資源循環署",
+    "year": 2026, "openMonth": 6, "period": "6 月到 8/31，後來延到 9/18", "prize": "產品獎每件 4 萬元，分單元產品、組合產品、禮盒三組，各取前 3 名",
+    "who": "產品製造業（含食品類）與包裝設計、製造業", "need": {},
+    "tip": "換新禮盒包裝時可以一併考慮參加，評分看減量與環保設計。",
+    "url": "http://www.bakery.org.tw/bulletin_detail.php?id=681"
+  },
+  {
+    "id": "ctee", "match": "台灣好禮頌", "kind": "比賽", "name": "台灣好禮頌 伴手禮評鑑", "org": "工商時報",
+    "year": 2026, "openMonth": 5, "period": "5 月到 9/10", "prize": "醍醐金讚獎、珍饌獎、人氣獎（標章與媒體報導）",
+    "who": "有合法營利事業登記、符合食安法規的業者", "need": {},
+    "tip": "報名費 1 萬元，可報 2 項產品，屬於付費的媒體評鑑，可先評估宣傳效益。",
+    "url": "https://www.ctee.com.tw/news/20260528700368-439901"
+  },
+  {
+    "id": "tpesouvenir", "match": "台北國際伴手禮大賽", "kind": "比賽", "name": "台北國際伴手禮大賽", "org": "台北市糕餅商業同業公會",
+    "year": 2027, "openMonth": 11, "period": "1/25 截止", "prize": null,
+    "who": "糕餅公會會員，有自己的品牌與店面", "need": { "guild": true, "store": true },
+    "tip": "決賽配合每年 3 月的烘焙展，報名費 3,000 元。",
+    "url": "https://www.tibs.org.tw/eventSandwichCookies.asp"
+  }
+]

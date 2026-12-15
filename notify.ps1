@@ -73,6 +73,15 @@ foreach ($i in @($data.items)) {
     if ($hit -and -not $isNew) { $soon += $i }
   }
 }
+# 每年固定的比賽：往年開放月份的前一個月提醒一次
+$yearly = @()
+foreach ($c in @($data.contests)) {
+  if (-not $c) { continue }
+  $open = New-Object DateTime $today.Year, $c.openMonth, 1; if ($open -lt $today.AddDays(-27)) { $open = $open.AddYears(1) }
+  if (($open - $today).TotalDays -gt 31) { continue }
+  $k = "contest:$($c.id):$($open.Year)"
+  if (-not $sent[$k]) { $mark.Add($k); if (-not $first) { $yearly += "$($c.name)`n往年 $($c.openMonth) 月開放（$($c.year) 年：$($c.period)）`n$(Get-Url $c.url)" } }
+}
 $changed = @()
 foreach ($l in @($data.laws)) {
   if (-not $l.changedOn) { continue }
@@ -103,10 +112,11 @@ $text = "美德情報 $($today.Month)/$($today.Day)"
 if ($first) { $text += "`nLINE 通知已啟用，之後有新消息才會傳。" }
 Add-Section '快截止' @($soon | Sort-Object deadline | ForEach-Object { Format-Item $_ })
 Add-Section '新的補助、比賽、展覽' @($new | Sort-Object { if ($_.deadline) { $_.deadline } else { '9' } } | ForEach-Object { Format-Item $_ })
+Add-Section '每年固定的比賽快開放了' $yearly
 Add-Section '法規異動' $law
 $text += "`n`n看全部：$site"
 
-if ($first -or $new.Count -or $soon.Count -or $law.Count) { Send-Line $text } else { Write-Output '沒有新消息，今天不傳通知。' }
+if ($first -or $new.Count -or $soon.Count -or $yearly.Count -or $law.Count) { Send-Line $text } else { Write-Output '沒有新消息，今天不傳通知。' }
 # 傳送成功才記錄；失敗會在上面中斷，下次再補傳
 if (-not $DryRun -and ($mark.Count -or $first)) {
   $all = @($sent.Keys) + @($mark) | Sort-Object -Unique
