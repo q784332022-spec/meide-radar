@@ -1,0 +1,29 @@
+{
+  "shop": "美德糕餅舖",
+  "homeCity": "桃園",
+  "detailFetchLimit": 45,
+  "keepDaysWithoutDeadline": 120,
+  "sources": [
+    { "id": "edb", "name": "桃園市政府經濟發展局", "type": "tycg", "url": "https://edb.tycg.gov.tw/News.aspx?n=3749&sms=9055", "local": true },
+    { "id": "youth", "name": "桃園市政府青年事務局", "type": "tycg", "url": "https://youth.tycg.gov.tw/News.aspx?n=5622", "local": true },
+    { "id": "agri", "name": "桃園市政府農業局", "type": "tycg", "url": "https://agriculture.tycg.gov.tw/News.aspx?n=10597", "local": true },
+    { "id": "sbir", "name": "經濟部 SBIR 計畫", "type": "sbir", "url": "https://www.sbir.org.tw/news/main" },
+    { "id": "sbir-other", "name": "SBIR 地方型與其他訊息", "type": "sbir", "url": "https://www.sbir.org.tw/news/other" },
+    { "id": "aoc", "name": "經濟部商業發展署", "type": "rss", "url": "https://www.aoc.gov.tw/genRss/2" },
+    { "id": "aoc-news", "name": "經濟部商業發展署（新聞）", "type": "rss", "url": "https://www.aoc.gov.tw/genRss/1" },
+    { "id": "ida", "name": "經濟部產業發展署", "type": "rss", "url": "https://www.ida.gov.tw/ctlr?PRO=rss.RSSView&t=1" },
+    { "id": "trade", "name": "經濟部國際貿易署", "type": "rss", "url": "https://www.trade.gov.tw/RSS/List.aspx?nodeID=39" },
+    { "id": "trade-biz", "name": "國際貿易署（海外商機與展會）", "type": "rss", "url": "https://www.trade.gov.tw/RSS/List.aspx?nodeID=45" },
+    { "id": "afa", "name": "農業部農糧署", "type": "afa", "url": "https://www.afa.gov.tw/cht/index.php?code=list&ids=307" },
+    { "id": "tibs", "name": "台北國際烘焙暨設備展", "type": "tibs", "url": "https://www.tibs.org.tw/exhibitor.asp" },
+    { "id": "g-sme", "name": "中小及新創企業署（經 Google 新聞）", "type": "gnews", "query": "site:sme.gov.tw 補助 when:30d" },
+    { "id": "g-tycg", "name": "桃園市府各局處（經 Google 新聞）", "type": "gnews", "query": "site:tycg.gov.tw (伴手禮 OR 觀光工廠 OR 中小企業 OR 參展) when:60d" },
+    { "id": "g-contest", "name": "糕餅伴手禮比賽（新聞）", "type": "gnews", "query": "(糕餅 OR 伴手禮 OR 鳳梨酥 OR 月餅) (報名 OR 徵件 OR 評選 OR 評鑑) when:60d" },
+    { "id": "g-expo", "name": "食品烘焙展覽（新聞）", "type": "gnews", "query": "(烘焙展 OR 食品展 OR 伴手禮展) (參展 OR 徵展 OR 報名) when:60d" },
+    { "id": "g-shop", "name": "美德糕餅舖報導（新聞）", "type": "gnews", "query": "\"美德糕餅舖\"", "kind": "店家報導" }
+  ],
+  "pinned": [
+    { "title": "2027 台北國際烘焙暨設備展（TIBS）", "url": "https://www.tibs.org.tw/exhibitor.asp", "source": "台北國際烘焙暨設備展", "start": "2027-03-18", "end": "2027-03-21" },
+    { "title": "FOOD TAIPEI 2027 台北國際食品展", "url": "https://www.foodtaipei.com.tw/zh-tw/index.html", "source": "外貿協會", "start": "2027-06-23", "end": "2027-06-25" }
+  ]
+}

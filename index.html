@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>美德糕餅舖｜補助、比賽、展覽與法規</title>
+<style>
+  :root {
+    --bg: #f3f6ee; --panel: #ffffff; --ink: #1d2b23; --soft: #55645b; --line: #d5ddcf;
+    --green: #2f6b4a; --green-bg: #e2eddc; --stamp: #b3202c; --stamp-bg: #fbe9e8; --amber: #7a5200; --amber-bg: #fdf1d3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141b17; --panel: #1d2621; --ink: #e8eee6; --soft: #a5b3a9; --line: #34413a;
+      --green: #8fcfa6; --green-bg: #26392e; --stamp: #ff9a94; --stamp-bg: #43211f; --amber: #f1cb74; --amber-bg: #3b3017;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 28px 0 0; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin: 0; }
+  .updated { color: var(--soft); margin: 4px 0 20px; font-size: .95rem; }
+  .warn { background: var(--amber-bg); color: var(--amber); padding: 10px 14px; border-radius: 8px; margin: 0 0 16px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); }
+  .tabs button { font: inherit; font-weight: 700; font-size: 1.05rem; border: 0; background: none; color: var(--soft); padding: 10px 16px; margin-bottom: -2px; border-bottom: 4px solid transparent; cursor: pointer; }
+  .tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--green); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 16px 0 4px; }
+  .chip { font: inherit; font-size: .95rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 14px; cursor: pointer; min-height: 36px; }
+  .chip[aria-pressed=true] { background: var(--green); border-color: var(--green); color: var(--bg); font-weight: 700; }
+  input[type=search] { font: inherit; flex: 1 1 180px; min-width: 0; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  .check { display: inline-flex; gap: 6px; align-items: center; font-size: .95rem; color: var(--soft); cursor: pointer; }
+  h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+  h2 small { font-weight: 400; color: var(--soft); font-size: .9rem; margin-left: 6px; }
+  .list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; padding: 16px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row.done { opacity: .6; }
+  .when { text-align: center; align-self: start; border-radius: 8px; padding: 8px 4px; background: var(--green-bg); color: var(--green); font-variant-numeric: tabular-nums; line-height: 1.3; font-size: .85rem; }
+  .when b { display: block; font-size: 1.3rem; }
+  .when.soon { background: var(--stamp-bg); color: var(--stamp); }
+  .when.none { background: none; border: 1px dashed var(--line); color: var(--soft); }
+  .row h3 { font-size: 1.05rem; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+  .row a { color: var(--ink); text-decoration-color: var(--green); text-underline-offset: 3px; }
+  .row a:hover { color: var(--green); }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .meta { color: var(--soft); font-size: .9rem; margin: 2px 0 0; overflow-wrap: anywhere; }
+  .fact { margin: 6px 0 0; font-size: .95rem; overflow-wrap: anywhere; }
+  .fact b { color: var(--green); margin-right: 6px; }
+  .tag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 4px; padding: 0 7px; margin-right: 6px; background: var(--green-bg); color: var(--green); vertical-align: 2px; }
+  .tag.new, .tag.hot { background: var(--stamp-bg); color: var(--stamp); }
+  .tag.note { background: var(--amber-bg); color: var(--amber); }
+  .mark { font: inherit; font-size: .88rem; margin-top: 8px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); min-height: 32px; }
+  .empty { padding: 28px 16px; color: var(--soft); }
+  .hint { color: var(--soft); font-size: .95rem; margin: 14px 0 0; }
+  footer { margin: 36px 0 48px; color: var(--soft); font-size: .92rem; }
+  summary { cursor: pointer; color: var(--ink); }
+  footer li { margin: 3px 0; overflow-wrap: anywhere; }
+  .bad { color: var(--stamp); }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 14px 12px; }
+    .when b { font-size: 1.1rem; }
+    .tabs button { flex: 1; padding: 10px 6px; }
+    h1 { font-size: 1.45rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>美德糕餅舖：補助、比賽、展覽與法規</h1>
+    <p class="updated" id="updated"></p>
+    <p class="warn" id="stale" hidden></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-info" aria-controls="p-info" aria-selected="true">補助・比賽・展覽</button>
+      <button role="tab" id="t-law" aria-controls="p-law" aria-selected="false" tabindex="-1">相關法規</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="p-info" role="tabpanel" aria-labelledby="t-info">
+      <div class="tools">
+        <span id="kinds" role="group" aria-label="類別" style="display:contents"></span>
+        <input type="search" id="q" placeholder="搜尋標題或單位" aria-label="搜尋標題或單位">
+      </div>
+      <div class="tools" style="padding-top:8px">
+        <label class="check"><input type="checkbox" id="hi"> 只看高度相關</label>
+        <label class="check"><input type="checkbox" id="closed"> 顯示已截止</label>
+        <label class="check"><input type="checkbox" id="hidden"> 顯示標為不適合的</label>
+      </div>
+      <div id="info"></div>
+      <p class="hint">截止日、金額與資格由程式從公告中擷取，可能有漏或誤判，申請前請點標題看原公告。</p>
+    </section>
+
+    <section id="p-law" role="tabpanel" aria-labelledby="t-law" hidden>
+      <div class="tools">
+        <span id="groups" role="group" aria-label="法規類別" style="display:contents"></span>
+        <input type="search" id="lq" placeholder="搜尋法規，例如：過敏原、塑膠袋" aria-label="搜尋法規">
+      </div>
+      <div id="laws"></div>
+      <p class="hint">說明文字是重點摘要，不是法律意見。是否適用、最新條文與罰則，以主管機關公告為準。</p>
+    </section>
+  </main>
+
+  <footer>
+    <details><summary id="srcsum">資料來源</summary><ul id="sources"></ul></details>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.RADAR_DATA;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!D) { $('updated').textContent = '還沒有資料。請先執行「立即更新.cmd」。'; return; }
+
+  var DAY = 864e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function d(s) { if (typeof s !== 'string' || !s) return null; var p = s.slice(0, 10).split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function left(s) { return Math.round((d(s) - today) / DAY); }
+  function md(s) { var x = d(s); return (x.getMonth() + 1) + '/' + x.getDate(); }
+  function full(s) { var x = d(s); return x.getFullYear() + '/' + (x.getMonth() + 1) + '/' + x.getDate(); }
+  function arr(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
+  // 抓回來的文字一律用 textContent 放進頁面，不當成 HTML
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(text, url) { var a = el('a', '', text); if (/^https?:\/\//.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
+
+  var marks = {};
+  try { marks = JSON.parse(localStorage.getItem('meide-marks') || '{}'); } catch (e) {}
+  function saveMarks() { try { localStorage.setItem('meide-marks', JSON.stringify(marks)); } catch (e) {} }
+
+  var up = new Date(D.updated), hours = (now - up) / 36e5;
+  $('updated').textContent = '最近更新：' + up.toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  if (hours > 36) { $('stale').hidden = false; $('stale').textContent = '資料已經 ' + Math.floor(hours / 24) + ' 天沒有更新。' + (location.protocol === 'file:' ? '請確認電腦有開機並連上網路，或執行「立即更新.cmd」。' : '請到 GitHub 的 Actions 頁面查看「每日更新」是否失敗。'); }
+
+  // ---- 分頁 ----
+  var tabs = [$('t-info'), $('t-law')];
+  function show(i, focus) {
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); });
+    try { history.replaceState(null, '', i ? '#law' : '#info'); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.onclick = function () { show(i); };
+    t.onkeydown = function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') show(1 - i, true); };
+  });
+  if (location.hash === '#law') show(1);
+
+  function chips(box, names, onpick) {
+    var cur = names[0][0];
+    names.forEach(function (n) {
+      var b = el('button', 'chip', n[1]); b.type = 'button'; b.setAttribute('aria-pressed', n[0] === cur);
+      b.onclick = function () { cur = n[0]; Array.prototype.forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', c === b); }); onpick(cur); };
+      box.appendChild(b);
+    });
+  }
+
+  // ---- 補助、比賽、展覽 ----
+  var items = arr(D.items), kind = 'all';
+  function isClosed(i) { return !!(i.deadline && left(i.deadline) < 0) || !!(i.end && left(i.end) < 0); }
+  function isNew(i) { return !i.baseline && left(i.firstSeen) >= -3; }
+  var live = items.filter(function (i) { return !isClosed(i); });
+  function count(k) { return live.filter(function (i) { return i.kind === k; }).length; }
+  chips($('kinds'), [['all', '全部'], ['補助', '補助 ' + count('補助')], ['比賽', '比賽獎金 ' + count('比賽')], ['展覽', '展覽 ' + count('展覽')], ['店家報導', '美德的新聞 ' + count('店家報導')]], function (k) { kind = k; renderInfo(); });
+
+  function whenBox(i) {
+    var b;
+    if (i.start) { b = el('div', 'when', '展期'); b.appendChild(el('b', '', md(i.start))); b.appendChild(document.createTextNode('至 ' + md(i.end))); return b; }
+    if (i.deadline) {
+      var n = left(i.deadline);
+      b = el('div', 'when' + (n >= 0 && n <= 14 ? ' soon' : n < 0 ? ' none' : ''), n < 0 ? '已截止' : '截止');
+      b.appendChild(el('b', '', md(i.deadline))); b.appendChild(document.createTextNode(n < 0 ? d(i.deadline).getFullYear() : n === 0 ? '今天' : '剩 ' + n + ' 天')); return b;
+    }
+    b = el('div', 'when none', i.date ? (i.viaNews ? '刊出' : '公告') : '日期'); b.appendChild(el('b', '', i.date ? md(i.date) : '未註明')); if (i.date) b.appendChild(document.createTextNode(d(i.date).getFullYear())); return b;
+  }
+  function fact(label, text) { var p = el('p', 'fact'); p.appendChild(el('b', '', label)); p.appendChild(document.createTextNode(text)); return p; }
+
+  function infoRow(i) {
+    var m = marks[i.url] || '', r = el('div', 'row' + (m === 'no' || m === 'done' ? ' done' : '')), c = el('div');
+    r.appendChild(whenBox(i));
+    var h = el('h3');
+    if (isNew(i)) h.appendChild(el('span', 'tag new', '新'));
+    if (kind === 'all') h.appendChild(el('span', 'tag', i.kind === '比賽' ? '比賽獎金' : i.kind));
+    h.appendChild(link(i.title, i.url)); c.appendChild(h);
+    var meta = [i.source];
+    if (i.deadline && i.date) meta.push((i.viaNews ? '刊出 ' : '公告 ') + full(i.date));
+    var why = arr(i.why); if (why.length && i.kind !== '店家報導') meta.push('相關：' + why.join('、'));
+    c.appendChild(el('p', 'meta', meta.join('　')));
+    if (i.amount) c.appendChild(fact('金額', i.amount));
+    if (i.eligibility) c.appendChild(fact('對象', i.eligibility));
+    if (i.kind !== '店家報導') {
+      var s = el('select', 'mark'); s.setAttribute('aria-label', '標記：' + i.title);
+      [['', '標記…'], ['want', '想申請'], ['done', '已處理'], ['no', '不適合']].forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; x.selected = o[0] === m; s.appendChild(x); });
+      s.onchange = function () { if (s.value) marks[i.url] = s.value; else delete marks[i.url]; saveMarks(); renderInfo(); };
+      c.appendChild(s);
+    }
+    r.appendChild(c); return r;
+  }
+  function section(box, title, note, rows, make) {
+    if (!rows.length) return;
+    var h = el('h2', '', title); h.appendChild(el('small', '', note || rows.length + ' 則')); box.appendChild(h);
+    var l = el('div', 'list'); rows.forEach(function (x) { l.appendChild(make(x)); }); box.appendChild(l);
+  }
+  function renderInfo() {
+    var box = $('info'), q = $('q').value.trim().toLowerCase(); box.textContent = '';
+    var v = items.filter(function (i) {
+      if (kind === 'all' ? i.kind === '店家報導' : i.kind !== kind) return false;
+      if ($('hi').checked && i.score < 4) return false;
+      if (!$('hidden').checked && marks[i.url] === 'no') return false;
+      return !q || (i.title + i.source + (i.eligibility || '') + (i.summary || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    var by = function (f, dir) { return function (a, b) { return (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0) * (dir || 1); }; };
+    var open = v.filter(function (i) { return !isClosed(i); });
+    section(box, '想申請', '', open.filter(function (i) { return marks[i.url] === 'want'; }).sort(by(function (i) { return i.deadline || '9'; })), infoRow);
+    var rest = open.filter(function (i) { return marks[i.url] !== 'want'; });
+    section(box, '有截止日', '', rest.filter(function (i) { return i.deadline; }).sort(by(function (i) { return i.deadline; })), infoRow);
+    section(box, '即將舉辦的展覽', '', rest.filter(function (i) { return i.start; }).sort(by(function (i) { return i.start; })), infoRow);
+    section(box, kind === '店家報導' ? '最近兩年的報導' : '沒抓到截止日，請點進公告確認', '', rest.filter(function (i) { return !i.deadline && !i.start; }).sort(function (a, b) {
+      return kind === '店家報導' ? (a.date < b.date ? 1 : -1) : (b.score - a.score) || ((a.date || '') < (b.date || '') ? 1 : -1);
+    }), infoRow);
+    if ($('closed').checked) section(box, '已截止', '', v.filter(isClosed).sort(by(function (i) { return i.deadline || i.end; }, -1)), infoRow);
+    if (!box.children.length) box.appendChild(el('p', 'empty', '沒有符合條件的項目。換個類別或清除搜尋試試。'));
+  }
+  ['q', 'hi', 'closed', 'hidden'].forEach(function (id) { $(id).addEventListener('input', renderInfo); });
+  renderInfo();
+
+  // ---- 法規 ----
+  var laws = arr(D.laws), news = arr(D.lawNews), group = 'all';
+  var names = []; laws.forEach(function (l) { if (names.indexOf(l.group) < 0) names.push(l.group); });
+  chips($('groups'), [['all', '全部']].concat(names.map(function (n) { return [n, n]; })), function (g) { group = g; renderLaws(); });
+
+  function lawRow(l) {
+    var r = el('div', 'row'), c = el('div'), recent = l.date && left(l.date) >= -180;
+    var b = el('div', 'when' + (l.date ? (recent ? ' soon' : '') : ' none'), l.date ? (l.label || '').replace('公發布日', '發布').replace('日期', '') : '最新版');
+    b.appendChild(el('b', '', l.date ? md(l.date) : '請查看')); if (l.date) b.appendChild(document.createTextNode(d(l.date).getFullYear()));
+    r.appendChild(b);
+    var h = el('h3');
+    if (l.changedOn && left(l.changedOn) >= -30) h.appendChild(el('span', 'tag hot', '剛異動'));
+    if (l.named) h.appendChild(el('span', 'tag', '點名糕餅／食品業'));
+    h.appendChild(link(l.name, l.url)); c.appendChild(h);
+    c.appendChild(el('p', 'fact', l.note));
+    var meta = [l.org || ''];
+    if (l.manual) meta.push('此網站需輸入驗證碼，無法自動追蹤，請自行查看最新版');
+    if (!l.ok) meta.push('今天讀取失敗，顯示的是上次的日期');
+    if (l.previousDate) meta.push('前一版 ' + full(l.previousDate));
+    c.appendChild(el('p', 'meta', meta.join('　')));
+    if (l.pending && left(l.pending) > 0) { var p = el('p', 'fact'); p.appendChild(el('span', 'tag note', '尚未全部施行')); p.appendChild(document.createTextNode('部分內容自 ' + full(l.pending) + ' 起施行')); c.appendChild(p); }
+    r.appendChild(c); return r;
+  }
+  function newsRow(n) {
+    var r = el('div', 'row'), c = el('div'), b = el('div', 'when' + (left(n.date) >= -30 ? ' soon' : ''), n.draft ? '預告' : '發布');
+    b.appendChild(el('b', '', md(n.date))); b.appendChild(document.createTextNode(d(n.date).getFullYear())); r.appendChild(b);
+    var h = el('h3'); if (n.draft) h.appendChild(el('span', 'tag note', '草案')); h.appendChild(link(n.title, n.url)); c.appendChild(h); c.appendChild(el('p', 'meta', n.org)); r.appendChild(c); return r;
+  }
+  function renderLaws() {
+    var box = $('laws'), q = $('lq').value.trim().toLowerCase(); box.textContent = '';
+    var hit = function (s) { return !q || s.toLowerCase().indexOf(q) >= 0; };
+    names.forEach(function (g) {
+      if (group !== 'all' && group !== g) return;
+      var rows = laws.filter(function (l) { return l.group === g && hit(l.name + l.note); });
+      section(box, g, rows.length + ' 條', rows, lawRow);
+    });
+    if (group === 'all') section(box, '近一年的修法與預告', '', news.filter(function (n) { return hit(n.title); }), newsRow);
+    if (!box.children.length) box.appendChild(el('p', 'empty', '沒有符合的法規。換個關鍵字試試。'));
+  }
+  $('lq').addEventListener('input', renderLaws);
+  renderLaws();
+
+  // ---- 來源 ----
+  var src = arr(D.sources), bad = src.filter(function (s) { return !s.ok; }).length;
+  $('srcsum').textContent = '資料來源 ' + src.length + ' 個' + (bad ? '，其中 ' + bad + ' 個今天沒抓到' : '，今天都正常');
+  src.forEach(function (s) {
+    $('sources').appendChild(el('li', s.ok ? '' : 'bad', s.name + '：' + (s.ok ? '讀到 ' + s.read + ' 則，留下 ' + s.kept + ' 則' : '沒抓到（' + s.error + '）' + (s.lastOk ? '，上次成功 ' + full(s.lastOk) : ''))));
+  });
+})();
+</script>
+</body>
+</html>
