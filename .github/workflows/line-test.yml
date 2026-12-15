@@ -1,0 +1,20 @@
+name: 測試 LINE 通知
+
+on:
+  workflow_dispatch:        # 只能在 Actions 頁面手動執行
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 傳送測試訊息
+        shell: powershell
+        env:
+          LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
+        run: .\notify.ps1 -Test
