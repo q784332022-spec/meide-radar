@@ -1,6 +1,6 @@
 {
     "shop":  "美德糕餅舖",
-    "updated":  "2026-12-17T09:21:12",
+    "updated":  "2026-12-17T12:05:00",
     "items":  [
                   {
                       "title":  "2027城市麵包大賽－台灣代表選拔賽",
@@ -254,6 +254,45 @@
                       "checked":  "2026-12-16"
                   },
                   {
+                      "title":  "【近期活動】116年度服務業創新研發計畫(SIIR)徵件中",
+                      "url":  "https://news.google.com/rss/articles/CBMidkFVX3lxTE5Yb2pHS1k1anYzOUVvVVFrbXgxdWRIa01NNmpaX09YcjY5b2lpdGFKWlBqcFBKTVNHNDZBbDQ1QnZCS1BKM0xTXzRzUnZaQkdGRms5QmZwcFlEd2x3WFBYT2lTMzF4V05aZFFnVkRzbW1IZGhucHc?oc=5",
+                      "kind":  "補助",
+                      "source":  "新創圓夢網",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-17",
+                      "deadline":  "2027-01-27",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  "單一企業「個別創新」最高 150 萬元，自籌款不得少於補助款",
+                      "eligibility":  "依法設立的本國公司、有限合夥或商業，非陸資企業",
+                      "summary":  "",
+                      "score":  4,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-17",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  [
+                                  "最近一年度淨值為正、沒有退票紀錄",
+                                  "沒有其他尚未結案的政府創新研發補助",
+                                  "提案重點要是服務或商業模式的創新，單純買設備或改製程不適合",
+                                  "要有工商憑證，全程線上申請"
+                              ],
+                      "tip":  "這是給商業服務業的計畫。店家可以從門市、訂購或送禮服務的創新來提案，建議先打服務窗口 (02)2701-1769 確認。",
+                      "unsure":  null,
+                      "checked":  "2026-12-16"
+                  },
+                  {
                       "title":  "公告116年度經濟部中小及新創企業署「新創賦能中小企業升級轉型計畫」輔導案申請須知",
                       "url":  "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBS3RhSndUM1hRWVVObWFoZ1NZaWwtaUxXcElFdkNoNmtIUXV5eHJkbDdsMGtwX2ZNUWhfSWd0MFNkY0puLVd0MnNoZVlyYVdDTUFpd0piMA?oc=5",
                       "kind":  "補助",
@@ -351,41 +390,6 @@
                       "checked":  null
                   },
                   {
-                      "title":  "桃園美德糕餅舖新廠落成 智慧化生產打造國門金獎品牌",
-                      "url":  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9panZ0R3N0RURPeU1uWEZUYWpaVmVUUVpXbFA3aGxUX2ptbjNLQ3E5VVZ3UmhRSW1hUGxxUDZhTkU2NlZsRHV2QmlHd3Rvbl9fRXVGVkdwVURNRXVIX0HSAUtBVV95cUxNXzdzOVVGN0hkMktiTnU5dmY5VG1DNDQ1Um9oSWJBZ3VjSjNKX1hVZG5FSlhaVDZOT3B3M05oSGZ1QmdUVzlMblNWYkU?oc=5",
-                      "kind":  "店家報導",
-                      "source":  "ETtoday新聞雲",
-                      "sourceId":  "g-shop",
-                      "official":  false,
-                      "viaNews":  true,
-                      "date":  "2026-03-28",
-                      "deadline":  null,
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  7,
-                      "why":  [
-                                  "食品烘焙",
-                                  "桃園"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  true,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
                       "title":  "桃園指標品牌「美德糕餅舖」新廠落成 董事長鍾得保暢談斜槓人生辛苦點滴",
                       "url":  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55dENXM21pMEZCU2x5NVYzLWltR0M0VTFfeHRId2FDN1FxNkJGREFxS0Fubk1CZmtyX055MUNwZVdQdXQ2SXB4X1V3RU0?oc=5",
                       "kind":  "店家報導",
@@ -421,43 +425,39 @@
                       "checked":  null
                   },
                   {
-                      "title":  "【近期活動】116年度服務業創新研發計畫(SIIR)徵件中",
-                      "url":  "https://news.google.com/rss/articles/CBMidkFVX3lxTE5Yb2pHS1k1anYzOUVvVVFrbXgxdWRIa01NNmpaX09YcjY5b2lpdGFKWlBqcFBKTVNHNDZBbDQ1QnZCS1BKM0xTXzRzUnZaQkdGRms5QmZwcFlEd2x3WFBYT2lTMzF4V05aZFFnVkRzbW1IZGhucHc?oc=5",
-                      "kind":  "補助",
-                      "source":  "新創圓夢網",
-                      "sourceId":  "g-sme",
-                      "official":  true,
+                      "title":  "桃園美德糕餅舖新廠落成 智慧化生產打造國門金獎品牌",
+                      "url":  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9panZ0R3N0RURPeU1uWEZUYWpaVmVUUVpXbFA3aGxUX2ptbjNLQ3E5VVZ3UmhRSW1hUGxxUDZhTkU2NlZsRHV2QmlHd3Rvbl9fRXVGVkdwVURNRXVIX0HSAUtBVV95cUxNXzdzOVVGN0hkMktiTnU5dmY5VG1DNDQ1Um9oSWJBZ3VjSjNKX1hVZG5FSlhaVDZOT3B3M05oSGZ1QmdUVzlMblNWYkU?oc=5",
+                      "kind":  "店家報導",
+                      "source":  "ETtoday新聞雲",
+                      "sourceId":  "g-shop",
+                      "official":  false,
                       "viaNews":  true,
-                      "date":  "2026-12-17",
-                      "deadline":  "2027-01-27",
+                      "date":  "2026-03-28",
+                      "deadline":  null,
                       "start":  null,
                       "end":  null,
-                      "amount":  "單一企業「個別創新」最高 150 萬元，自籌款不得少於補助款",
-                      "eligibility":  "依法設立的本國公司、有限合夥或商業，非陸資企業",
+                      "amount":  null,
+                      "eligibility":  null,
                       "summary":  "",
-                      "score":  4,
+                      "score":  7,
                       "why":  [
-                                  "中小企業／店家"
+                                  "食品烘焙",
+                                  "桃園"
                               ],
                       "detailRead":  true,
                       "attach":  false,
                       "need":  {
 
                                },
-                      "firstSeen":  "2026-12-17",
-                      "baseline":  false,
+                      "firstSeen":  "2026-12-15",
+                      "baseline":  true,
                       "related":  [
 
                                   ],
-                      "ask":  [
-                                  "最近一年度淨值為正、沒有退票紀錄",
-                                  "沒有其他尚未結案的政府創新研發補助",
-                                  "提案重點要是服務或商業模式的創新，單純買設備或改製程不適合",
-                                  "要有工商憑證，全程線上申請"
-                              ],
-                      "tip":  "這是給商業服務業的計畫。店家可以從門市、訂購或送禮服務的創新來提案，建議先打服務窗口 (02)2701-1769 確認。",
+                      "ask":  null,
+                      "tip":  null,
                       "unsure":  null,
-                      "checked":  "2026-12-16"
+                      "checked":  null
                   },
                   {
                       "title":  "美德糕餅舖八德新廠落成 智慧轉型盼接軌國際商機",
@@ -562,6 +562,40 @@
                       "checked":  null
                   },
                   {
+                      "title":  "115年度「商業服務業系統節能專案補助」",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XRkVDcVVZcVU1SVc4ZUZXaHZpU3FzMUxxSE04Vm9PcjdWeWtxZUJMVnRjUXNLTC1ObTVjUVQtam5NYWh6ekdiQUVwXzhwbmY1OFkyY1FmMVhjSy12WnFtcg?oc=5",
+                      "kind":  "補助",
+                      "source":  "經濟部中小及新創企業署",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-10",
+                      "deadline":  "2026-08-31",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  2,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-17",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  "官方網站已公告 115 年度截止，下一年度還沒公布。",
+                      "unsure":  null,
+                      "checked":  "2026-12-16"
+                  },
+                  {
                       "title":  "🏠【青年創生場域招募】中壢舊城區首處進駐空間公開！青年創業進駐最高可獲8萬元獎勵！",
                       "url":  "https://youth.tycg.gov.tw/News_Content.aspx?n=5622\u0026s=1957167",
                       "kind":  "補助",
@@ -584,6 +618,108 @@
                       "attach":  false,
                       "need":  {
                                    "city":  "桃園市"
+                               },
+                      "firstSeen":  "2026-12-15",
+                      "baseline":  true,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "2026 綠意匠心評比大賞",
+                      "url":  "http://www.bakery-roc.org.tw/pages/?Ipg=32\u0026showPg=11208",
+                      "kind":  "比賽",
+                      "source":  "糕餅公會全聯會（轉知公告）",
+                      "sourceId":  "guild-roc",
+                      "official":  false,
+                      "viaNews":  false,
+                      "date":  null,
+                      "deadline":  "2026-09-18",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "【 2026 綠意匠心評比大賞｜熱烈響應！報名壓軸延長至 9/18】 感謝廣大企業的熱情支持！「2026 綠意匠心評比大賞」，收到各界超乎預期的熱烈響應與詢問，報名期限特別延長至 9 月 18 日！ 尚未完成報名的企業，請務必把握最後的黃金時間，一同展現產品設計、包裝減量與循環創新的永續實踐力！ 徵件對象 產品製造業（食品類、飲料類、化妝品類、清潔劑類）及包…",
+                      "score":  2,
+                      "why":  [
+                                  "糕餅公會公告"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-16",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "公告受理第四梯次「提升商業服務業營運效能強化韌性計畫」整合型補助申請須知（115年10月）",
+                      "url":  "https://www.aoc.gov.tw/showPublic/792",
+                      "kind":  "補助",
+                      "source":  "經濟部商業發展署",
+                      "sourceId":  "aoc",
+                      "official":  true,
+                      "viaNews":  false,
+                      "date":  "2026-10-01",
+                      "deadline":  "2026-10-30",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "一、為協助我國商業服務業因應國際經貿情勢變動與AI技術快速發展所帶來的衝擊與機會，透過補助具數位化整合能力之企業整合至少3處場域，導入 AI、AIoT 與節能應用，以強化供應鏈協作、決策管理與營運效率，同時促進高能耗場域的能源優化、降低成本與碳排放，擴大合作業者共同參與，帶動內需市場與就業機會，提升產業整體營運韌性與競爭力。 二、受理期間：第3梯次（智慧營運…",
+                      "score":  2,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-15",
+                      "baseline":  true,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "公告受理第三梯次「提升商業服務業營運效能強化韌性計畫」個案補助申請須知-多店升級（115年11月）",
+                      "url":  "https://www.aoc.gov.tw/showPublic/807",
+                      "kind":  "補助",
+                      "source":  "經濟部商業發展署",
+                      "sourceId":  "aoc",
+                      "official":  true,
+                      "viaNews":  false,
+                      "date":  "2026-11-02",
+                      "deadline":  "2026-11-30",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "一、為協助我國商業服務業因應國際經貿情勢變化所帶來之營運衝擊，協助其導入AI工具，提升企業在「營運優化」與「服務優化」兩大面向之效能，提升內部營運效能、提升管理效率，強化企業韌性與競爭力，邁向智慧轉型。 二、受理期間：第3梯次自公告日起至115年11月30日（一）下午5時止。 三、申請方式：採線上申請，提案單位應於公告受理期間內，檢具相關文件，將資料上傳至本…",
+                      "score":  2,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
                                },
                       "firstSeen":  "2026-12-15",
                       "baseline":  true,
@@ -628,142 +764,6 @@
                       "tip":  null,
                       "unsure":  null,
                       "checked":  null
-                  },
-                  {
-                      "title":  "2026 綠意匠心評比大賞",
-                      "url":  "http://www.bakery-roc.org.tw/pages/?Ipg=32\u0026showPg=11208",
-                      "kind":  "比賽",
-                      "source":  "糕餅公會全聯會（轉知公告）",
-                      "sourceId":  "guild-roc",
-                      "official":  false,
-                      "viaNews":  false,
-                      "date":  null,
-                      "deadline":  "2026-09-18",
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "【 2026 綠意匠心評比大賞｜熱烈響應！報名壓軸延長至 9/18】 感謝廣大企業的熱情支持！「2026 綠意匠心評比大賞」，收到各界超乎預期的熱烈響應與詢問，報名期限特別延長至 9 月 18 日！ 尚未完成報名的企業，請務必把握最後的黃金時間，一同展現產品設計、包裝減量與循環創新的永續實踐力！ 徵件對象 產品製造業（食品類、飲料類、化妝品類、清潔劑類）及包…",
-                      "score":  2,
-                      "why":  [
-                                  "糕餅公會公告"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-16",
-                      "baseline":  false,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
-                      "title":  "公告受理第三梯次「提升商業服務業營運效能強化韌性計畫」個案補助申請須知-多店升級（115年11月）",
-                      "url":  "https://www.aoc.gov.tw/showPublic/807",
-                      "kind":  "補助",
-                      "source":  "經濟部商業發展署",
-                      "sourceId":  "aoc",
-                      "official":  true,
-                      "viaNews":  false,
-                      "date":  "2026-11-02",
-                      "deadline":  "2026-11-30",
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "一、為協助我國商業服務業因應國際經貿情勢變化所帶來之營運衝擊，協助其導入AI工具，提升企業在「營運優化」與「服務優化」兩大面向之效能，提升內部營運效能、提升管理效率，強化企業韌性與競爭力，邁向智慧轉型。 二、受理期間：第3梯次自公告日起至115年11月30日（一）下午5時止。 三、申請方式：採線上申請，提案單位應於公告受理期間內，檢具相關文件，將資料上傳至本…",
-                      "score":  2,
-                      "why":  [
-                                  "中小企業／店家"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  true,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
-                      "title":  "公告受理第四梯次「提升商業服務業營運效能強化韌性計畫」整合型補助申請須知（115年10月）",
-                      "url":  "https://www.aoc.gov.tw/showPublic/792",
-                      "kind":  "補助",
-                      "source":  "經濟部商業發展署",
-                      "sourceId":  "aoc",
-                      "official":  true,
-                      "viaNews":  false,
-                      "date":  "2026-10-01",
-                      "deadline":  "2026-10-30",
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "一、為協助我國商業服務業因應國際經貿情勢變動與AI技術快速發展所帶來的衝擊與機會，透過補助具數位化整合能力之企業整合至少3處場域，導入 AI、AIoT 與節能應用，以強化供應鏈協作、決策管理與營運效率，同時促進高能耗場域的能源優化、降低成本與碳排放，擴大合作業者共同參與，帶動內需市場與就業機會，提升產業整體營運韌性與競爭力。 二、受理期間：第3梯次（智慧營運…",
-                      "score":  2,
-                      "why":  [
-                                  "中小企業／店家"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  true,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
-                      "title":  "減碳期 - 中小企業減碳服務站 115年度「商業服務業系統節能專案補助」",
-                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvYXk4YUlkUXhjLXV1RnZWVE9pa0pENU4wN29ZSjI0OGpzR00zU0RXbEd2YjlrQzdDdjUyRndndjE4aDF5d3FUd3ZVOElrYm5UYUZYX2RZZkplLU9BSUVVSA?oc=5",
-                      "kind":  "補助",
-                      "source":  "經濟部中小及新創企業署",
-                      "sourceId":  "g-sme",
-                      "official":  true,
-                      "viaNews":  true,
-                      "date":  "2026-12-11",
-                      "deadline":  "2026-08-31",
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  2,
-                      "why":  [
-                                  "中小企業／店家"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  false,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  "官方網站已公告 115 年度截止，下一年度還沒公布。",
-                      "unsure":  null,
-                      "checked":  "2026-12-16"
                   }
               ],
     "sources":  [
@@ -774,7 +774,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "youth",
@@ -783,7 +783,7 @@
                         "read":  20,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "agri",
@@ -792,7 +792,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "sbir",
@@ -801,7 +801,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "sbir-other",
@@ -810,7 +810,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "aoc",
@@ -819,7 +819,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "aoc-news",
@@ -828,7 +828,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "ida",
@@ -837,7 +837,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "trade",
@@ -846,7 +846,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "trade-biz",
@@ -855,7 +855,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "afa",
@@ -873,7 +873,7 @@
                         "read":  2,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "guild-tp",
@@ -882,7 +882,7 @@
                         "read":  19,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "guild-roc",
@@ -891,7 +891,7 @@
                         "read":  29,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-sme",
@@ -900,7 +900,7 @@
                         "read":  100,
                         "kept":  4,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-tycg",
@@ -909,25 +909,25 @@
                         "read":  100,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-afa",
                         "name":  "農糧署米食雜糧活動（新聞）",
                         "ok":  true,
-                        "read":  23,
+                        "read":  26,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-contest",
                         "name":  "糕餅伴手禮比賽（新聞）",
                         "ok":  true,
-                        "read":  44,
+                        "read":  42,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-annual",
@@ -936,16 +936,16 @@
                         "read":  9,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-expo",
                         "name":  "食品烘焙展覽（新聞）",
                         "ok":  true,
-                        "read":  34,
+                        "read":  33,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     },
                     {
                         "id":  "g-shop",
@@ -954,7 +954,7 @@
                         "read":  13,
                         "kept":  5,
                         "error":  null,
-                        "lastOk":  "2026-12-17T09:21:12"
+                        "lastOk":  "2026-12-17T12:05:00"
                     }
                 ],
     "laws":  [
