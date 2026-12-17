@@ -141,6 +141,9 @@
   #copylist blockquote b { color: var(--ink); }
   #copylist details p { margin: 4px 0 0; }
   #copylist summary { color: var(--green); font-weight: 700; font-size: .95rem; width: fit-content; }
+  #urlform { margin-bottom: 18px; } #urlform input { flex: 1; min-width: 0; min-height: 44px; padding: 6px 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--panel); } #urlform .act { white-space: nowrap; } #urlstate:empty { display: none; }
+  .act.main, .act.main:hover { background: var(--green); border-color: var(--green); color: var(--on-green); font-weight: 700; }
+  #sitebox label.act { gap: 8px; cursor: pointer; } #sitebox a { color: var(--green); } #scanlist .tag { margin-right: 8px; }
   .row.flash { box-shadow: inset 4px 0 0 var(--green); }
   #copylist h3 .tag, #wordtable .tag { margin-right: 10px; }
   #ownform { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
@@ -256,9 +259,15 @@
       <div class="duo">
       <div class="side">
         <p class="warn" id="copystale" hidden></p>
+        <form id="urlform">
+          <label class="lab" for="copyurl">美德官網的網址（可不填）</label>
+          <div class="find"><input id="copyurl" inputmode="url" autocomplete="off" placeholder="https://meide.com.tw/product/…"><button class="act">讀取網頁</button></div>
+          <p class="meta" id="urlstate" role="status"></p>
+        </form>
         <label class="lab" for="copytext">貼上要發布的文案</label>
         <textarea id="copytext" rows="9" placeholder="商品頁、LINE 群發、社群貼文、禮盒文案都可以。貼上後會自動檢查。"></textarea>
         <div class="acts">
+          <a class="act main" id="toai" href="https://claude.ai/artifact/Y2H8EHj5Z9zp85TGpMZb24" target="_blank" rel="noopener">AI 深度判讀</a>
           <button type="button" class="act" id="copyout">複製文案</button>
           <button type="button" class="act" id="copyask">複製改寫請求給 Claude</button>
           <button type="button" class="act" id="copysave">存下這篇</button>
@@ -282,6 +291,12 @@
       </div>
       </div>
       <div class="below">
+        <details class="prof" id="sitebox"><summary>全站掃描</summary>
+          <p>一次檢查美德官網所有商品、文章和頁面的文字。圖片上的字讀不到。</p>
+          <div class="acts"><button type="button" class="act" id="scango">開始掃描</button><label class="act"><input type="checkbox" id="scanall">也列出沒問題的頁面</label></div>
+          <p id="scanstate" role="status"></p>
+          <div id="scanlist"></div>
+        </details>
         <details class="prof" id="copysaved"><summary id="savedsum">存下的文案</summary><div id="savedlist"></div></details>
         <details class="prof"><summary>自訂詞彙</summary>
           <p>加入店裡不想用的詞，或排除被誤判的詞，例如職稱、品名。只存在這台裝置的瀏覽器。</p>
@@ -297,7 +312,7 @@
           <input type="search" id="wq" placeholder="搜尋用詞，例如：低糖" aria-label="搜尋用詞">
           <div id="wordtable"></div>
         </details>
-        <p class="hint">這是用詞初步篩選，不是法律意見。主管機關會看文字、圖片和整體表現綜合判斷，沒有標出來不代表一定合規。圖片上的字、客人見證也要一起檢查。文案只在這台裝置處理，不會上傳。</p>
+        <p class="hint">這是用詞初步篩選，不是法律意見。主管機關會看文字、圖片和整體表現綜合判斷，沒有標出來不代表一定合規。圖片上的字、客人見證也要一起檢查。這一頁只比對用詞，不會上傳文案；「AI 深度判讀」會開啟 AI 版，要登入有權限的 Claude 帳號。</p>
       </div>
     </section>
   </main>
@@ -821,7 +836,7 @@
   }
   function renderSaved() {
     var b = $('savedlist'); b.textContent = ''; $('savedsum').textContent = '存下的文案（' + saved.length + '）';
-    if (!saved.length) b.appendChild(el('p', '', '還沒有存下的文案。按「存下這篇」，最多保留 30 篇，只存在這台裝置。'));
+    if (!saved.length) b.appendChild(el('p', '', '還沒有存下的文案。按「存下這篇」，最多保留 30 篇，只存在這台裝置。要在手機和電腦同步，請存在 AI 版。'));
     saved.forEach(function (x, i) {
       var t = x.t.trim().split('\n')[0]; if (t.length > 40) t = t.slice(0, 40) + '…';
       mini(b, t, full(x.on) + '・' + x.t.length + ' 字・' + (x.n ? x.n + ' 處要處理' : '沒有標出風險用詞'), [['開啟', function () { setText(x.t, '已開啟存下的文案'); T.scrollIntoView({ block: 'center' }); }], ['刪除', function () { var old = saved.slice(); saved.splice(i, 1); store('meide-copies', saved); renderSaved(); toast('已刪除', function () { saved = old; store('meide-copies', saved); renderSaved(); }); }]]);
@@ -853,6 +868,54 @@
   var moved = laws.filter(function (l) { return /L0040140|L0040001|營養宣稱/.test(l.key + l.name) && l.changedOn > WORDS_ON; });
   if (moved.length) { $('copystale').hidden = false; $('copystale').textContent = '法規有異動：' + moved.map(function (l) { return l.name; }).join('、') + '。詞庫還沒重新核對，請先看新條文。'; }
   renderSaved(); renderOwn(); renderTable(); renderCopy();
+
+  // ---- 讀取官網：美德官網開放讀取文章與商品內容 ----
+  var WEB = 'https://meide.com.tw', API = WEB + '/wp-json/wp/v2/', KINDS = [['product', '商品'], ['posts', '文章'], ['pages', '頁面']], FIELDS_ = '_fields=id,link,title,content,excerpt';
+  function plainText(html) {
+    var doc = new DOMParser().parseFromString(html || '', 'text/html');
+    doc.querySelectorAll('style,script,noscript').forEach(function (x) { x.remove(); });
+    doc.querySelectorAll('br,p,li,div,tr,h1,h2,h3,h4,h5,h6').forEach(function (x) { x.after('\n'); });
+    return doc.body.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[\s]*/g, '\n').trim();
+  }
+  function pageText(x) {
+    var a = [plainText(x.title.rendered)], s = plainText(x.excerpt && x.excerpt.rendered), c = plainText(x.content.rendered);
+    if (s && c.replace(/\s/g, '').indexOf(s.replace(/\s|\[…\]|…/g, '').slice(0, 40)) < 0) a.push(s); if (c) a.push(c); return a.join('\n');
+  }
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().then(function (j) { return { j: j, pages: +r.headers.get('x-wp-totalpages') || 1 }; }); }); }
+  $('urlform').onsubmit = function (e) {
+    e.preventDefault(); var say = $('urlstate'), u, v = $('copyurl').value.trim(); if (!v) { $('copyurl').focus(); return; }
+    try { u = new URL(/^https?:/.test(v) ? v : 'https://' + v); } catch (x) { say.textContent = '網址格式不對，請從瀏覽器網址列複製。'; return; }
+    if (!/^(www\.)?meide\.com\.tw$/.test(u.hostname)) { say.textContent = '只能讀取美德官網 meide.com.tw。其他網站請把文字複製貼上。'; return; }
+    var parts = u.pathname.split('/').filter(Boolean), slug = parts.pop(); if (!slug) { say.textContent = '首頁請用下面的「全站掃描」，這裡請貼商品、文章或頁面的網址。'; return; }
+    say.textContent = '讀取中…';
+    Promise.all(KINDS.map(function (k) { return getJSON(API + k[0] + '?slug=' + slug + '&' + FIELDS_).then(function (r) { return r.j; }); })).then(function (r) {
+      var all = [].concat.apply([], r), x = all[0]; if (!x) { say.textContent = '找不到這一頁。分類頁不能讀取，請貼單一商品或文章的網址。'; return; }
+      say.textContent = '已帶入：' + plainText(x.title.rendered) + '。圖片上的字讀不到，要另外看。'; setText(pageText(x), '已帶入官網內容');
+    }).catch(function () { say.textContent = '官網現在讀不到，請稍後再試，或把文字複製貼上。'; });
+  };
+  var site = [];
+  $('scango').onclick = function () {
+    var b = this, say = $('scanstate'); b.disabled = true; site = []; say.textContent = '掃描中，大約需要 10 秒…';
+    function all(k, p, got) { return getJSON(API + k[0] + '?per_page=50&page=' + p + '&' + FIELDS_).then(function (r) { got = got.concat(r.j); say.textContent = '掃描中，已讀取' + k[1] + ' ' + got.length + ' 篇…'; return p < r.pages ? all(k, p + 1, got) : got.map(function (x) { return { k: k[1], id: x.id, link: x.link, title: plainText(x.title.rendered), text: pageText(x) }; }); }); }
+    Promise.all(KINDS.map(function (k) { return all(k, 1, []); })).then(function (r) {
+      site = [].concat.apply([], r).filter(function (x) { return x.title && !/^loaderio/.test(x.title); }); say.textContent = ''; renderSite();
+    }).catch(function () { say.textContent = '官網現在讀不到，請稍後再試。'; }).then(function () { b.disabled = false; b.textContent = '重新掃描'; });
+  };
+  $('scanall').addEventListener('input', renderSite);
+  function renderSite() {
+    var box = $('scanlist'); box.textContent = ''; if (!site.length) return;
+    site.forEach(function (x) { var h = scan(x.text).filter(function (y) { return y.r.lv !== 'ok'; }), seen = {}; x.bad = h.filter(function (y) { return y.r.lv !== 'warn'; }).length; x.n = h.length; x.words = h.map(function (y) { return y.t; }).filter(function (t) { return seen[t] ? false : (seen[t] = true); }); });
+    var bad = site.filter(function (x) { return x.bad; }).length, warn = site.filter(function (x) { return x.n && !x.bad; }).length;
+    $('scanstate').textContent = '共掃描 ' + site.length + ' 頁：' + bad + ' 頁要先改，' + warn + ' 頁要確認，' + (site.length - bad - warn) + ' 頁沒有標出風險用詞。';
+    site.slice().sort(function (a, b) { return (b.bad - a.bad) || (b.n - a.n); }).filter(function (x) { return x.n || $('scanall').checked; }).forEach(function (x) {
+      var r = el('div', 'mini'), s = el('span'), a = el('div', 'acts'); if (x.n) s.appendChild(el('span', 'tag' + (x.bad ? ' hot' : ' amber'), x.bad ? '要先改' : '要確認')); s.appendChild(link(x.title, x.link)); s.appendChild(el('small', '', x.k + (x.n ? '・' + x.n + ' 處：' + x.words.slice(0, 8).join('、') + (x.words.length > 8 ? '…' : '') : '・沒有標出風險用詞'))); r.appendChild(s);
+      var o = el('button', 'act', '看詳細'); o.type = 'button'; o.setAttribute('aria-label', '看詳細：' + x.title); o.onclick = function () { setText(x.text, '已帶入：' + x.title); T.scrollIntoView({ block: 'center' }); }; r.appendChild(o);
+      var ed = link('到後台修改', WEB + '/wp-admin/post.php?post=' + x.id + '&action=edit', 'act'); ed.setAttribute('aria-label', '到後台修改：' + x.title); r.appendChild(ed); box.appendChild(r);
+    });
+  }
+  // 先複製文案，再由連結開啟 AI 版
+  $('toai').addEventListener('click', function () { if (T.value.trim()) clip(T.value, '已複製文案，到 AI 版貼上就能判讀'); });
+
 
   // ---- 來源 ----
   // 雲端主機的系統訊息是英文，一律換成中文
