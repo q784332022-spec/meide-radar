@@ -111,17 +111,60 @@
   footer li { margin: 4px 0; overflow-wrap: anywhere; }
   .bad { color: var(--red); }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 6px 8px 6px 18px; width: max-content; max-width: calc(100vw - 32px); box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+  .toast { min-height: 56px; z-index: 5; padding-right: 18px; }
+  .act:disabled { opacity: .45; cursor: default; }
+  .act:disabled:hover { border-color: var(--field); color: var(--ink); }
   .toast button { border: 0; background: none; font-weight: 700; min-height: 44px; padding: 0 12px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
   .toast button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+  .lab { display: block; font-weight: 700; margin-bottom: 8px; }
+  textarea { font: inherit; color: inherit; width: 100%; display: block; min-height: 190px; resize: vertical; padding: 14px 16px; border: 1px solid var(--field); border-radius: 12px; background: var(--panel); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-top: 26px; align-items: start; }
+  .side > h2:first-child, #copysum h2 { margin-top: 0; }
+  .below { margin-top: 32px; }
+  #markbox .meta { margin: 0 0 10px; }
+  .marked { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 460px; overflow: auto; line-height: 2.1; position: relative; }
+  .marked .sent { border: 1.5px solid var(--red); border-radius: 6px; padding: 3px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .marked [role=button] { cursor: pointer; border-radius: 3px; padding: 1px 1px; background: var(--amber-bg); color: var(--amber); text-decoration: underline 2px; text-underline-offset: 5px; }
+  .marked .L-med, .marked .L-ex { background: var(--red-bg); color: var(--red); font-weight: 700; text-decoration-style: wavy; text-decoration-thickness: 1.5px; }
+  .marked .L-ok { background: var(--green-bg); color: var(--green); }
+  .marked .now { outline: 3px solid var(--green); outline-offset: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .cards button { border: 2px solid transparent; border-radius: 12px; padding: 10px 4px; min-height: 84px; background: var(--amber-bg); color: var(--amber); font-size: .95rem; line-height: 1.35; }
+  .cards b { display: block; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .cards .c-med, .cards .c-ex { background: var(--red-bg); color: var(--red); }
+  .cards .c-ok { background: var(--green-bg); color: var(--green); }
+  .cards button[aria-pressed=true] { border-color: currentColor; }
+  .sorts .act { border-radius: 999px; }
+  #copylist h2 { margin-top: 24px; }
+  #copylist blockquote { margin: 8px 0 0; padding: 0; color: var(--soft); overflow-wrap: anywhere; }
+  #copylist blockquote b { color: var(--ink); }
+  #copylist details p { margin: 4px 0 0; }
+  #copylist summary { color: var(--green); font-weight: 700; font-size: .95rem; width: fit-content; }
+  .row.flash { box-shadow: inset 4px 0 0 var(--green); }
+  #copylist h3 .tag, #wordtable .tag { margin-right: 10px; }
+  #ownform { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
+  #ownform .act { justify-content: center; }
+  .mini { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .mini > span:first-child { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+  .mini small { display: block; color: var(--soft); }
+  .wrow { border-top: 1px solid var(--line); padding: 12px 0; }
+  .wrow p { margin: 4px 0 0; color: var(--ink); max-width: none; }
+  #wq { margin: 4px 0 12px; }
+  .duo + .below .prof { margin-bottom: 14px; }
+  @media (min-width: 801px) and (min-height: 700px) { .duo .side:first-child { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 4px; margin: -4px; } .duo .marked { max-height: none; } }
 
   @media (max-width: 800px) {
     .wrap { padding: 0 16px; }
     h1 { font-size: 1.4rem; padding-top: 20px; }
     .updated { margin-bottom: 14px; }
     .tabs { gap: 2px; }
-    .tabs button { flex: 1 1 auto; padding: 10px 6px; font-size: .97rem; }
+    .tabs button { flex: 1 1 auto; padding: 10px 4px; font-size: .93rem; white-space: nowrap; }
     .tabs .wide { display: none; }
     .prof { padding: 4px 16px; margin-top: 4px; }
+    .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 16px; }
+    .cards { gap: 6px; }
+    .cards button { font-size: .88rem; }
     .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 16px; }
     .rail { display: contents; }
     .more { display: block; }
@@ -152,6 +195,7 @@
       <button role="tab" id="t-info" aria-controls="p-info" aria-selected="true">補助・比賽<span class="wide">・展覽</span></button>
       <button role="tab" id="t-law" aria-controls="p-law" aria-selected="false" tabindex="-1">相關法規</button>
       <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">自我檢查</button>
+      <button role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false" tabindex="-1">文案檢查</button>
     </div>
   </div>
 </header>
@@ -207,6 +251,55 @@
         <p class="hint">這份清單依官方條文整理，用來提醒自己，不代表完整的法規義務。重要項目請再和衛生局、環保局、食品技師或法規顧問確認。打勾紀錄只存在這台裝置的瀏覽器。</p>
       </div>
     </section>
+
+    <section id="p-copy" role="tabpanel" aria-labelledby="t-copy" hidden>
+      <div class="duo">
+      <div class="side">
+        <p class="warn" id="copystale" hidden></p>
+        <label class="lab" for="copytext">貼上要發布的文案</label>
+        <textarea id="copytext" rows="9" placeholder="商品頁、LINE 群發、社群貼文、禮盒文案都可以。貼上後會自動檢查。"></textarea>
+        <div class="acts">
+          <button type="button" class="act" id="copyout">複製文案</button>
+          <button type="button" class="act" id="copyask">複製改寫請求給 Claude</button>
+          <button type="button" class="act" id="copysave">存下這篇</button>
+          <button type="button" class="act quiet" id="copydemo">試試範例</button>
+          <button type="button" class="act quiet" id="copyclear">清除</button>
+        </div>
+        <div id="markbox" hidden>
+          <h2>標示在原文</h2>
+          <p class="meta">點標色的詞看說明。框起來的句子有不能寫的內容，建議整句重寫。</p>
+          <div id="copymark" class="marked"></div>
+        </div>
+      </div>
+      <div class="side">
+        <div id="copysum" role="status"></div>
+        <div class="cards" id="levels" role="group" aria-label="依類別篩選"></div>
+        <div class="acts sorts" id="sorts" role="group" aria-label="排列方式">
+          <button type="button" class="act" id="byrisk">依風險排序</button>
+          <button type="button" class="act" id="bylaw">依法規分組</button>
+        </div>
+        <div id="copylist"></div>
+      </div>
+      </div>
+      <div class="below">
+        <details class="prof" id="copysaved"><summary id="savedsum">存下的文案</summary><div id="savedlist"></div></details>
+        <details class="prof"><summary>自訂詞彙</summary>
+          <p>加入店裡不想用的詞，或排除被誤判的詞，例如職稱、品名。只存在這台裝置的瀏覽器。</p>
+          <form id="ownform">
+            <label>詞彙<input id="ownword" maxlength="30" autocomplete="off"></label>
+            <label>處理方式<select id="ownkind"><option value="warn">提醒我</option><option value="skip">不要標出來</option></select></label>
+            <label>備註（可不填）<input id="ownnote" maxlength="80" autocomplete="off"></label>
+            <button class="act">加入</button>
+          </form>
+          <div id="ownlist"></div>
+        </details>
+        <details class="prof"><summary id="tablesum">用詞對照表</summary>
+          <input type="search" id="wq" placeholder="搜尋用詞，例如：低糖" aria-label="搜尋用詞">
+          <div id="wordtable"></div>
+        </details>
+        <p class="hint">這是用詞初步篩選，不是法律意見。主管機關會看文字、圖片和整體表現綜合判斷，沒有標出來不代表一定合規。圖片上的字、客人見證也要一起檢查。文案只在這台裝置處理，不會上傳。</p>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -243,14 +336,14 @@
   if (hours > 36) { $('stale').hidden = false; $('stale').textContent = '資料已經 ' + Math.floor(hours / 24) + ' 天沒有更新。' + (location.protocol === 'file:' ? '請確認電腦有開機並連上網路，或執行「立即更新.cmd」。' : '請到 GitHub 的 Actions 頁面查看「每日更新」是否失敗。'); }
 
   // ---- 分頁 ----
-  var tabs = [$('t-info'), $('t-law'), $('t-check')], HASH = ['#info', '#law', '#check'];
+  var tabs = [$('t-info'), $('t-law'), $('t-check'), $('t-copy')], HASH = ['#info', '#law', '#check', '#copy'];
   function show(i, focus) {
     tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); });
     try { history.replaceState(null, '', HASH[i]); } catch (e) {}
   }
   tabs.forEach(function (t, i) {
     t.onclick = function () { show(i); };
-    t.onkeydown = function (e) { if (e.key === 'ArrowRight') show((i + 1) % 3, true); else if (e.key === 'ArrowLeft') show((i + 2) % 3, true); };
+    t.onkeydown = function (e) { if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true); else if (e.key === 'ArrowLeft') show((i + tabs.length - 1) % tabs.length, true); };
   });
   if (HASH.indexOf(location.hash) > 0) show(HASH.indexOf(location.hash));
   window.addEventListener('hashchange', function () { var k = HASH.indexOf(location.hash); if (k >= 0) show(k); });
@@ -453,8 +546,8 @@
 
   var timer;
   function toast(msg, undo) {
-    $('toastmsg').textContent = msg; $('toast').hidden = false; $('undo').focus({ preventScroll: true });
-    $('undo').onclick = function () { undo(); $('toast').hidden = true; };
+    $('toastmsg').textContent = msg; $('toast').hidden = false; $('undo').hidden = !undo; if (undo) $('undo').focus({ preventScroll: true });
+    $('undo').onclick = function () { if (undo) undo(); $('toast').hidden = true; };
     clearTimeout(timer); timer = setTimeout(function () { $('toast').hidden = true; }, 7000);
   }
   renderInfo();
@@ -539,6 +632,227 @@
   }
   $('todo').addEventListener('input', renderChecks);
   renderChecks();
+
+  // ---- 文案檢查 ----
+  // 詞庫最後核對日期。改完詞庫要一起更新
+  var WORDS_ON = '2026-12-17';
+  var LV = { med: '醫療效能', ex: '誇張誤導', warn: '需要確認', ok: '可使用' }, LVCLS = { med: ' hot', ex: ' hot', warn: ' amber', ok: '' };
+  var M = 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=';
+  var LAW = {
+    med: ['食品安全衛生管理法第 28 條第 2 項，罰 60 萬到 500 萬元', M + 'L0040001'],
+    ex: ['食品安全衛生管理法第 28 條第 1 項，罰 4 萬到 400 萬元', M + 'L0040001'],
+    rule: ['標示宣傳廣告認定準則', M + 'L0040140'],
+    fair: ['公平交易法第 21 條', M + 'J0150002'],
+    nutri: ['包裝食品營養宣稱應遵行事項', 'https://mms.firdi.org.tw/uploads/fl/imp/5165_2024021920030518.pdf'],
+    milk: ['乳品品名及標示規定', 'https://www.fda.gov.tw/tc/newsContent.aspx?cid=3&id=31084'],
+    veg: ['包裝食品宣稱為素食之標示規定', 'https://www.mohw.gov.tw/cp-2704-27465-1.html'],
+    ad: ['查裁罰案例', 'http://pmds.fda.gov.tw/illegalad/'],
+    wheat: ['全穀產品宣稱及標示原則（說明）', 'https://www.foodnext.net/science/machining/paper/5593111075']
+  };
+  // w 用詞（正規表示式）、n 對照表上的名稱、y 原因、a 可以直接換上的寫法、t 改寫建議、l 法規、o 官方例句
+  var TASTE = '改寫口感、原料、做法或送禮情境，不要寫對身體的作用。';
+  function pack(lv, law, why, tip, official, words) { return words.split(' ').map(function (w) { return { lv: lv, w: w, n: w, y: why, t: tip, l: law, o: official }; }); }
+  var MEDWHY = '宣稱預防、改善或治療疾病與症狀，一般食品不能寫。', BODYWHY = '宣稱維持或改變身體功能、外觀，一般食品不能寫。';
+  var RULES = [].concat(
+    pack('med', ['med', 'rule'], MEDWHY, TASTE, true, '治療近視 恢復視力 防止便秘 利尿 改善過敏體質 壯陽 強精 減輕過敏性皮膚病 治失眠 防止貧血 降血壓 改善血濁 清血 調整內分泌 防止更年期的提早 消滯 降肝火 改善喉嚨發炎 祛痰止喘 消腫止痛 消除心律不整 解毒'),
+    pack('med', ['med', 'rule'], '宣稱降低與疾病有關的體內成分，一般食品不能寫。', TASTE, true, '解肝毒 降肝脂'),
+    pack('med', ['med', 'rule'], '屬於中藥材效能的說法，一般食品不能寫。', TASTE, true, '補腎 溫腎 滋腎 固腎 健脾 補脾 益脾 溫脾 和胃 養胃 補胃 益胃 溫胃 翻胃 養心 清心火 補心 寧心 瀉心 鎮心 強心 清肺 宣肺 潤肺 傷肺 溫肺 補肺 瀉肺 疏肝 養肝 瀉肝 鎮肝 澀腸 潤腸 活血 化瘀'),
+    pack('med', ['med', 'rule'], MEDWHY, TASTE, false, '治療 療效 治癒 便秘 失眠 抗癌 防癌 抗發炎 消炎 降血糖 控制血糖 穩定血糖 降血脂 降膽固醇 預防感冒 止咳 化痰 舒緩疼痛 止痛 糖尿病 高血壓 補氣 補血 通便'),
+    pack('ex', ['ex', 'rule'], BODYWHY, TASTE, true, '保護眼睛 增加血管彈性 增強抵抗力 強化細胞功能 增智 補腦 增強記憶力 改善體質 解酒 清除自由基 排毒素 分解有害物質 改善更年期障礙 平胃氣 防止口臭 豐胸 預防乳房下垂 減肥 塑身 增高 使頭髮烏黑 延遲衰老 防止老化 改善皺紋 美白 纖體 瘦身'),
+    pack('ex', ['ex', 'rule'], BODYWHY, TASTE, false, '排毒 增強免疫力 提升免疫力 提高免疫力 免疫力 抵抗力 抗老 抗衰老 抗氧化 燃脂 護眼 明目 顧腸胃 整腸 吃不胖 不會胖 不發胖 無負擔 零負擔 無罪惡感 零罪惡感'),
+    [
+      { lv: 'ex', w: '(?:衛署|衛部|部授|署授衛|衛授|FDA)[^，。\\s]{0,4}食?字第|衛(?:生署|生福利部|福部)[^，。\\s]{0,3}(?:核准|許可|審查合格|認證)', n: '衛署食字第○號、衛福部核准', y: '引用機關公文字號或類似說法，會讓人以為產品經過官方認可。', t: '拿掉字號與「核准」。想表達安心，可以寫實際做過的檢驗項目與日期。', l: ['ex', 'rule'], o: true },
+      { lv: 'warn', w: '健康', n: '健康', y: '品名裡有「健康」兩個字，會被認定為易生誤解，有健康食品許可證的除外。內文提到健康，也容易變成功效宣稱。', t: '品名一定要拿掉。內文改寫原料或做法。', l: ['ex', 'rule'], o: true },
+      { lv: 'warn', w: '養生|保健|滋補|暖胃|顧胃', n: '養生、保健、滋補、暖胃', y: '容易讓人聯想到保健功效，要看前後文整體判斷。', t: TASTE, l: ['ex', 'rule'] },
+      { lv: 'warn', w: '最(?:好吃|美味|佳|棒|好|強|大|多|頂級|高級|優質|新鮮|便宜|低價|正宗|道地|暢銷|熱銷|受歡迎|推薦)|史上最.{1,2}', n: '最好吃、最佳、最大、最新鮮', y: '最高級用語要有銷售數字或公正調查等客觀資料佐證。', a: ['很受歡迎'], only: '最好吃|最美味|最棒|最受歡迎', t: '拿得出資料就附上出處與日期，拿不出來就改寫具體特色。', l: ['fair', 'ex'] },
+      { lv: 'warn', w: '(?:全台|全臺|台灣|臺灣|全國|桃園|八德|業界|銷售|銷量|人氣|市場|全球|世界)第一|第一(?:名|品牌|首選)|冠軍|No\\.?\\s?1|唯一|獨家|首創|獨創|頂尖', n: '第一、冠軍、唯一、獨家、首創', y: '要有客觀資料佐證，而且銷售期間都要成立。公平會處罰過「業界唯一」「市場獨家」這類廣告。', t: '得獎就寫清楚獎項全名、年份與得獎品項。沒有資料就改寫具體特色。', l: ['fair', 'ex'] },
+      { lv: 'warn', w: '金質獎|金獎|銀獎|得獎|獲獎|百大|評鑑|米其林', n: '金獎、得獎、百大、評鑑', y: '獎項要和事實相符，也不能讓人以為每樣商品都得獎。', t: '寫清楚獎項全名、主辦單位、年份與得獎品項。', l: ['fair', 'ex'] },
+      { lv: 'warn', w: '無添加|零添加|不添加|無人工添加|(?:不含|無|零)(?:防腐劑|色素|香精|人工色素|人工香料)', n: '無添加、零添加、不含防腐劑', y: '只寫「無添加」看不出沒加什麼。原料裡帶進來的添加物也算，例如預拌粉、果醬、餡料。', t: '寫明是哪一項沒有添加，並請廠商提供原料成分表核對。', l: ['ex', 'rule'] },
+      { lv: 'warn', w: '純天然|全天然|100\\s?%\\s?天然|天然|無毒|零化學', n: '天然、純天然、無毒', y: '只要用到香料、色素、膨脹劑等添加物，就可能和事實不符。', t: '改寫具體原料，例如「使用新鮮草莓」。', l: ['ex', 'rule'] },
+      { lv: 'warn', w: '有機', n: '有機', y: '農產品與加工品要通過有機驗證，才能用有機名義販售。', t: '沒有驗證就不要用，改寫產地或原料名稱。', l: ['ex'] },
+      { lv: 'warn', w: '百分之百|百分百|100\\s?%|保證|絕對', n: '100%、保證、絕對', y: '要完全符合事實，而且拿得出證明。', t: '改成可以查證的說法，例如實際含量。', l: ['ex', 'fair'] },
+      { lv: 'warn', w: '純手工|全手工|手工製作|當日現做|每日現做|現做|現烤', n: '純手工、現做、現烤', y: '要和實際做法一致。部分機器生產，或前一天先做好，就不適合這樣寫。', t: '照實際流程寫，例如「手工包餡」「每日出爐」。', l: ['ex', 'fair'] },
+      { lv: 'ex', w: '低醣|減醣|無醣|零醣|少醣', n: '低醣、減醣', y: '醣類是總碳水化合物，食藥署問答說明不能宣稱低醣或減醣。「醣」和「糖」不一樣。', t: '改寫糖的實際含量，並確認符合低糖或減糖的條件。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '無糖|零糖|不含糖|0\\s?糖', n: '無糖、零糖', y: '每 100 公克的糖不能超過 0.5 公克，原料本身的糖也要算進去。', t: '先看營養標示的糖。只是沒另外加糖，就照實寫「不額外添加砂糖」，並說明糖的來源。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '低糖|少糖|微糖', n: '低糖、少糖、微糖', y: '固體食品每 100 公克的糖不能超過 5 公克，一般蛋糕和糕餅很難達到。', t: '先看營養標示的糖。想說不甜膩，可以寫口感。', a: ['甜度清爽'], l: ['nutri'], o: true },
+      { lv: 'warn', w: '減糖|減脂|減鈉|減鹽|減油|減卡', n: '減糖、減脂、減鹽', y: '比較型宣稱要寫明和哪一種同類產品比、減少多少。', t: '補上比較對象與比例，並保留檢驗或配方紀錄。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '低熱量|低卡|低脂|低鈉|零卡|零脂肪|無油|零反式脂肪|無反式脂肪|零膽固醇', n: '低卡、低脂、低鈉、零脂肪', y: '每 100 公克固體要達標：低熱量 40 大卡以下、低脂 3 公克以下、低鈉 120 毫克以下，零脂肪 0.5 公克以下。', t: '對照營養標示，沒有達標就不要寫。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '高纖|富含纖維|富含膳食纖維|高纖維', n: '高纖、富含膳食纖維', y: '每 100 公克固體要有 6 公克以上的膳食纖維，營養標示也要列出含量。', t: '沒有達標就寫實際含量，例如「每份含膳食纖維○公克」。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '高鈣|高蛋白|高鐵質|富含(?!纖維|膳食纖維).{1,5}', n: '高鈣、高蛋白、富含○○', y: '「高、多、富含」營養素要達到公告的含量，營養標示也要列出來。', t: '沒有達標就寫實際含量，例如「每份含蛋白質○公克」。', l: ['nutri'], o: true },
+      { lv: 'warn', w: '鮮乳|鮮奶', n: '鮮乳、鮮奶', y: '115 年 7 月 1 日起，有鮮乳標章或驗證標章的乳品才能標示為「鮮乳」。', t: '確認用的原料乳有標章，並留下進貨證明。沒有就寫「牛乳」。', a: ['牛乳'], l: ['milk'], o: true },
+      { lv: 'warn', w: '全麥|全穀', n: '全麥、全穀', y: '全穀原料要占產品乾重 51% 以上，才能用「全麥○○」當品名。', t: '沒有達到就寫「含部分全麥麵粉」。', l: ['wheat'] },
+      { lv: 'warn', w: '素食可食|素食可|可素食|素食', n: '素食、素食可', y: '包裝上要寫明種類，不能只寫「素食」或「素食可」。', t: '依實際原料選一種：全素或純素、蛋素、奶素、奶蛋素、植物五辛素。', l: ['veg'], o: true }
+    ],
+    pack('ok', ['rule'], '準則附件一列出的通常可使用詞句，仍然要符合產品事實。', '', true, '幫助牙齒骨骼正常發育 幫助消化 幫助維持消化道機能 改變細菌叢生態 使排便順暢 調整體質 調節生理機能 滋補強身 增強體力 精神旺盛 養顏美容 幫助入睡 營養補給 健康維持 青春美麗 產前產後或病後之補養 促進新陳代謝 清涼解渴 生津止渴 促進食慾 開胃 退火 降火氣 使口氣芬芳 促進唾液分泌 潤喉 生津解渴')
+  );
+  // 含有上面的字、但不是宣稱的詞
+  var SAFE = ['呼吸治療師', '物理治療', '職能治療', '心理治療', '治療師', '鮮奶油', '有機會', '有機率', '健康檢查', '健康食品管理法', '不保證', '開胃菜', '開胃小點', '溫度增高', '唯一一次', '天然氣'];
+  var lvl = 'all', sortBy = 'risk', own = [], saved = [], found = [], T = $('copytext');
+  function load(k) { try { return arr(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return []; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  own = load('meide-words'); saved = load('meide-copies');
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  RULES.forEach(function (r) { r.re = new RegExp(r.w, 'gi'); });
+
+  // 找出所有用詞。重疊時取較長的；一樣長取較嚴重的
+  function scan(text) {
+    var hits = [], rank = { skip: 5, med: 4, ex: 3, warn: 2, ok: 1 };
+    function find(re, r) { re.lastIndex = 0; var m; while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } hits.push({ s: m.index, e: m.index + m[0].length, t: m[0], r: r }); } }
+    RULES.forEach(function (r) { find(r.re, r); });
+    SAFE.forEach(function (w) { find(new RegExp(esc(w), 'g'), { lv: 'skip' }); });
+    own.forEach(function (o) { find(new RegExp(esc(o.w), 'gi'), o.k === 'skip' ? { lv: 'skip' } : { lv: 'warn', n: o.w, y: o.n || '店裡自訂的提醒詞。', l: [], own: true }); });
+    hits.sort(function (a, b) { return ((b.r.lv === 'skip') - (a.r.lv === 'skip')) || ((b.e - b.s) - (a.e - a.s)) || (rank[b.r.lv] - rank[a.r.lv]); });
+    var keep = [];
+    hits.forEach(function (h) { if (!keep.some(function (k) { return h.s < k.e && k.s < h.e; })) keep.push(h); });
+    return keep.filter(function (h) { return h.r.lv !== 'skip'; }).sort(function (a, b) { return a.s - b.s; });
+  }
+  function groups() {
+    var g = [], map = {};
+    found.forEach(function (h) { var k = h.r.lv + h.t; if (!map[k]) { map[k] = { t: h.t, r: h.r, at: [] }; g.push(map[k]); } map[k].at.push(h); });
+    var o = { med: 0, ex: 1, warn: 2, ok: 3 };
+    return g.sort(function (a, b) { return (o[a.r.lv] - o[b.r.lv]) || (a.at[0].s - b.at[0].s); });
+  }
+  function lawLinks(p, r) {
+    arr(r.l).forEach(function (k, i) { if (i) p.appendChild(document.createTextNode('・')); p.appendChild(link(LAW[k][0], LAW[k][1])); });
+    if (!r.own) p.appendChild(document.createTextNode((arr(r.l).length ? '・' : '') + (r.o ? '依官方例句或規定' : '依準則延伸的提醒')));
+  }
+  // 用詞所在的整句，以標點或換行斷句
+  function sentence(v, h) {
+    var a = h.s, b = h.e, stop = /[。！？!?\n]/;
+    while (a > 0 && !stop.test(v.charAt(a - 1))) a--;
+    while (b < v.length && !stop.test(v.charAt(b))) b++;
+    while (a < h.s && /\s/.test(v.charAt(a))) a++;
+    return [a, b];
+  }
+  function setText(v, msg) { var old = T.value; T.value = v; renderCopy(); if (msg) toast(msg, function () { T.value = old; renderCopy(); }); }
+  function pick(h) { T.focus(); T.setSelectionRange(h.s, h.e); T.scrollIntoView({ block: 'center' }); T.scrollTop = Math.max(0, (T.value.slice(0, h.s).split('\n').length + h.s / 40 - 4) * 28); }
+
+  // 在標示區逐一顯示
+  function flash(h) {
+    var m = $('copymark'), x = m.querySelector('[data-s="' + h.s + '"]'), old = m.querySelector('.now'); if (old) old.classList.remove('now'); if (!x) return;
+    x.classList.add('now'); x.scrollIntoView({ block: 'center' });
+  }
+  function hitRow(g) {
+    var o = row(), c = o.c, h = el('h3'), r = g.r, turn = 0, v = T.value; o.r.dataset.k = r.lv + g.t; o.r.tabIndex = -1;
+    h.appendChild(el('span', 'tag' + LVCLS[r.lv], LV[r.lv])); h.appendChild(document.createTextNode(g.t)); if (g.at.length > 1) h.appendChild(el('small', 'meta', '　共 ' + g.at.length + ' 處')); c.appendChild(h);
+    var f = g.at[0], s = sentence(v, f), q = el('blockquote'), from = Math.max(s[0], f.s - 24), to = Math.min(s[1], f.e + 24);
+    q.appendChild(document.createTextNode((from > s[0] ? '…' : '') + v.slice(from, f.s))); q.appendChild(el('b', '', f.t)); q.appendChild(document.createTextNode(v.slice(f.e, to) + (to < s[1] ? '…' : ''))); c.appendChild(q);
+    c.appendChild(el('p', 'note', r.y)); if (r.t) { var t = el('p', 'note'); t.appendChild(el('b', '', '改法：')); t.appendChild(document.createTextNode(r.t)); c.appendChild(t); }
+    var a = el('div', 'acts');
+    function act(text, fn, cls) { var b = el('button', 'act ' + (cls || ''), text); b.type = 'button'; b.setAttribute('aria-label', text + '：' + g.t); b.onclick = fn; a.appendChild(b); return b; }
+    var n = g.at.length, see = act(n > 1 ? '在原文逐一顯示' : '在原文顯示', function () { var k = turn++ % n; flash(g.at[k]); if (n > 1) see.textContent = '下一處（' + (k + 1) + '／' + n + '）'; });
+    if (r.lv !== 'ok') {
+      act('修改', function () { pick(g.at[Math.max(0, turn - 1) % n]); });
+      if (!r.only || new RegExp('^(?:' + r.only + ')$').test(g.t)) arr(r.a).forEach(function (w) {
+        act('換成「' + w + '」', function () { var x = T.value; g.at.slice().reverse().forEach(function (y) { x = x.slice(0, y.s) + w + x.slice(y.e); }); setText(x, '已把「' + g.t + '」換成「' + w + '」'); });
+      });
+      if (!r.own) act('這個詞沒問題', function () { var old = own.slice(); own.push({ w: g.t, k: 'skip', n: '' }); store('meide-words', own); renderOwn(); renderCopy(); toast('之後不再標出「' + g.t + '」', function () { own = old; store('meide-words', own); renderOwn(); renderCopy(); }); }, 'quiet');
+    }
+    c.appendChild(a);
+    if (arr(r.l).length) {
+      var d = el('details'), sm = el('summary', '', '法規與裁罰案例'), b = el('div', 'acts'); sm.setAttribute('aria-label', '法規與裁罰案例：' + g.t); d.appendChild(sm);
+      arr(r.l).concat(r.lv === 'med' || r.lv === 'ex' ? ['ad'] : []).forEach(function (k) { b.appendChild(link(LAW[k][0], LAW[k][1], 'act')); }); b.style.marginTop = '4px'; d.appendChild(b);
+      d.appendChild(el('p', 'meta', r.o ? '依官方例句或規定' : '依準則延伸的提醒，不是官方例句')); c.appendChild(d);
+    }
+    return o.r;
+  }
+  function renderCopy() {
+    var v = T.value, has = !!v.trim(); found = has ? scan(v) : [];
+    var G = groups(), n = { med: 0, ex: 0, warn: 0, ok: 0 }; found.forEach(function (h) { n[h.r.lv]++; });
+    var s = $('copysum'), m = $('copymark'), box = $('copylist'), lv = $('levels'), had = lv.contains(document.activeElement);
+    s.textContent = m.textContent = box.textContent = lv.textContent = ''; $('markbox').hidden = !found.length; $('sorts').hidden = !found.length;
+    ['copyout', 'copyask', 'copysave', 'copyclear'].forEach(function (id) { $(id).disabled = !has; });
+    ['med', 'ex', 'warn', 'ok'].forEach(function (k) {
+      var b = el('button', 'c-' + k); b.type = 'button'; b.appendChild(el('b', '', String(n[k]))); b.appendChild(document.createTextNode(LV[k])); b.setAttribute('aria-pressed', lvl === k);
+      b.onclick = function () { lvl = lvl === k ? 'all' : k; renderCopy(); }; b.dataset.k = k; lv.appendChild(b);
+    });
+    if (had) { var fb = lv.querySelector('[aria-pressed=true]') || lv.firstChild; fb.focus({ preventScroll: true }); }
+    $('byrisk').setAttribute('aria-pressed', sortBy === 'risk'); $('bylaw').setAttribute('aria-pressed', sortBy === 'law');
+    if (!has) { s.appendChild(el('h2', '', '檢查結果')); s.appendChild(el('p', 'note', '在文案欄貼上內容，就會標出要改的用詞。')); return; }
+    var bad = n.med + n.ex;
+    s.appendChild(el('h2', '', bad ? '有 ' + bad + ' 處要先改' + (n.warn ? '，' + n.warn + ' 處要確認' : '') : n.warn ? '有 ' + n.warn + ' 處要確認' : '沒有找到風險用詞'));
+    s.appendChild(el('p', 'note', n.med ? '最主要的風險是宣稱醫療效能，可罰 60 萬到 500 萬元。' : n.ex ? '最主要的風險是誇張或易生誤解，可罰 4 萬到 400 萬元。' : '發布前再看一次圖片上的字，並確認內容都和事實相符。'));
+    function word(h) {
+      var b = el('span', 'L-' + h.r.lv, h.t); b.setAttribute('role', 'button'); b.tabIndex = 0; b.dataset.s = h.s; b.setAttribute('aria-label', h.t + '，' + LV[h.r.lv]);
+      b.onclick = function () {
+        if (lvl !== 'all' && lvl !== h.r.lv) { lvl = 'all'; renderCopy(); }
+        var r = Array.prototype.filter.call(box.querySelectorAll('article'), function (x) { return x.dataset.k === h.r.lv + h.t; })[0]; if (!r) return;
+        r.scrollIntoView({ block: 'center' }); r.focus({ preventScroll: true }); r.classList.add('flash'); setTimeout(function () { r.classList.remove('flash'); }, 1600);
+      };
+      b.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } }; return b;
+    }
+    // 有醫療效能或誇張誤導用詞的句子，整句框起來
+    var boxes = []; found.forEach(function (h) { if (h.r.lv !== 'med' && h.r.lv !== 'ex') return; var q = sentence(v, h), last = boxes[boxes.length - 1]; if (!last || last[0] !== q[0]) boxes.push(q); });
+    function fill(to, a, b) { found.forEach(function (h) { if (h.s < a || h.e > b) return; to.appendChild(document.createTextNode(v.slice(a, h.s))); to.appendChild(word(h)); a = h.e; }); to.appendChild(document.createTextNode(v.slice(a, b))); }
+    var at = 0; boxes.forEach(function (q) { fill(m, at, q[0]); var x = el('span', 'sent'); fill(x, q[0], q[1]); m.appendChild(x); at = q[1]; }); fill(m, at, v.length);
+    G = G.filter(function (g) { return lvl === 'all' || lvl === g.r.lv; });
+    if (sortBy === 'risk') ['med', 'ex', 'warn', 'ok'].forEach(function (k) { section(box, LV[k], G.filter(function (g) { return g.r.lv === k; }), hitRow, '個詞'); });
+    else {
+      var names = []; G.forEach(function (g) { var k = arr(g.r.l)[0] || 'own'; if (names.indexOf(k) < 0) names.push(k); });
+      names.forEach(function (k) { section(box, k === 'own' ? '店裡自訂' : LAW[k][0].split('，')[0], G.filter(function (g) { return (arr(g.r.l)[0] || 'own') === k; }), hitRow, '個詞'); });
+    }
+    if (found.length && !box.children.length) { var e = el('div', 'list'); e.appendChild(el('p', 'empty', '這一類沒有找到用詞。')); box.appendChild(e); }
+  }
+  $('byrisk').onclick = function () { sortBy = 'risk'; renderCopy(); };
+  $('bylaw').onclick = function () { sortBy = 'law'; renderCopy(); };
+  function clip(text, msg) {
+    function ok() { toast(msg); }
+    function old() { var x = el('textarea'); x.value = text; x.style.position = 'fixed'; x.style.opacity = 0; document.body.appendChild(x); x.select(); var d = false; try { d = document.execCommand('copy'); } catch (e) {} x.remove(); if (d) ok(); else toast('複製失敗，請手動選取文字複製'); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+  }
+  var wait; T.addEventListener('input', function () { clearTimeout(wait); wait = setTimeout(renderCopy, 250); });
+  $('copyout').onclick = function () { clip(T.value, '已複製文案'); };
+  $('copyask').onclick = function () {
+    renderCopy();
+    var G = groups().filter(function (g) { return g.r.lv !== 'ok'; });
+    clip('請幫我改寫下面這篇糕餅店文案，符合台灣食品廣告法規。\n規則：保留原意和語氣；不要寫醫療效能或身體功效；不要捏造經驗、得獎、數據；需要我補資料的地方用【請補上：…】標示；最後列出改了哪些地方和原因。\n\n' + (G.length ? '初步檢查標出的用詞：\n' + G.map(function (g) { return '- ' + g.t + '（' + LV[g.r.lv] + '）：' + g.r.y; }).join('\n') + '\n\n' : '') + '文案：\n' + T.value, '已複製，貼到 Claude 就能改寫');
+  };
+  $('copyclear').onclick = function () { setText('', '已清除文案'); };
+  $('copydemo').onclick = function () { setText('全台第一的養生桂圓蛋糕！\n選用天然桂圓，低糖無負擔，每天一塊幫助消化、改善體質，還能治失眠。\n使用鮮乳與鮮奶油，當日現做，是長輩最好吃的健康點心。', T.value ? '已換成範例' : ''); };
+  $('copysave').onclick = function () {
+    var v = T.value, n = scan(v).filter(function (h) { return h.r.lv !== 'ok'; }).length, before = saved.slice();
+    saved = [{ t: v, on: iso(today), n: n }].concat(saved.filter(function (x) { return x.t !== v; })).slice(0, 30);
+    if (store('meide-copies', saved)) toast('已存下這篇', function () { saved = before; store('meide-copies', saved); renderSaved(); }); else { saved = before; toast('瀏覽器不允許儲存，沒有存成功'); }
+    renderSaved();
+  };
+  function mini(box, title, sub, acts) {
+    var r = el('div', 'mini'), s = el('span', '', title); s.appendChild(el('small', '', sub)); r.appendChild(s);
+    acts.forEach(function (a) { var b = el('button', 'act', a[0]); b.type = 'button'; b.setAttribute('aria-label', a[0] + '：' + title); b.onclick = a[1]; r.appendChild(b); }); box.appendChild(r);
+  }
+  function renderSaved() {
+    var b = $('savedlist'); b.textContent = ''; $('savedsum').textContent = '存下的文案（' + saved.length + '）';
+    if (!saved.length) b.appendChild(el('p', '', '還沒有存下的文案。按「存下這篇」，最多保留 30 篇，只存在這台裝置。'));
+    saved.forEach(function (x, i) {
+      var t = x.t.trim().split('\n')[0]; if (t.length > 40) t = t.slice(0, 40) + '…';
+      mini(b, t, full(x.on) + '・' + x.t.length + ' 字・' + (x.n ? x.n + ' 處要處理' : '沒有標出風險用詞'), [['開啟', function () { setText(x.t, '已開啟存下的文案'); T.scrollIntoView({ block: 'center' }); }], ['刪除', function () { var old = saved.slice(); saved.splice(i, 1); store('meide-copies', saved); renderSaved(); toast('已刪除', function () { saved = old; store('meide-copies', saved); renderSaved(); }); }]]);
+    });
+  }
+  function renderOwn() {
+    var b = $('ownlist'); b.textContent = '';
+    own.forEach(function (o, i) { mini(b, o.w, (o.k === 'skip' ? '不標出來' : '提醒我') + (o.n ? '・' + o.n : ''), [['移除', function () { var old = own.slice(); own.splice(i, 1); store('meide-words', own); renderOwn(); renderCopy(); toast('已移除', function () { own = old; store('meide-words', own); renderOwn(); renderCopy(); }); }]]); });
+  }
+  $('ownform').onsubmit = function (e) {
+    e.preventDefault(); var w = $('ownword').value.trim(); if (!w) { $('ownword').focus(); return; }
+    own = own.filter(function (o) { return o.w !== w; }).concat([{ w: w, k: $('ownkind').value, n: $('ownnote').value.trim() }]); store('meide-words', own);
+    $('ownword').value = $('ownnote').value = ''; $('ownword').focus(); renderOwn(); renderCopy();
+  };
+  function renderTable() {
+    var b = $('wordtable'), q = $('wq').value.trim().toLowerCase(), seen = {}, shown = 0; b.textContent = '';
+    ['med', 'ex', 'warn', 'ok'].forEach(function (k) {
+      RULES.filter(function (r) { return r.lv === k; }).forEach(function (r) {
+        if (q && r.n.toLowerCase().indexOf(q) < 0 && !(r.re.lastIndex = 0, r.re.test(q))) return;
+        shown++; var key = k + r.y + !!r.o; if (seen[key]) { seen[key].textContent += '、' + r.n; return; }
+        var d = el('div', 'wrow'); d.appendChild(el('span', 'tag' + LVCLS[k], LV[k])); var w = el('b', '', r.n); d.appendChild(w); seen[key] = w;
+        d.appendChild(el('p', '', r.y + (r.t ? '改法：' + r.t : ''))); var p = el('p', 'meta'); lawLinks(p, r); d.appendChild(p); b.appendChild(d);
+      });
+    });
+    if (!shown) b.appendChild(el('p', '', '對照表裡沒有這個詞。沒有收錄不代表可以使用。'));
+  }
+  $('wq').addEventListener('input', renderTable);
+  $('tablesum').textContent = '用詞對照表（詞庫核對日：' + full(WORDS_ON) + '）';
+  var moved = laws.filter(function (l) { return /L0040140|L0040001|營養宣稱/.test(l.key + l.name) && l.changedOn > WORDS_ON; });
+  if (moved.length) { $('copystale').hidden = false; $('copystale').textContent = '法規有異動：' + moved.map(function (l) { return l.name; }).join('、') + '。詞庫還沒重新核對，請先看新條文。'; }
+  renderSaved(); renderOwn(); renderTable(); renderCopy();
 
   // ---- 來源 ----
   // 雲端主機的系統訊息是英文，一律換成中文
