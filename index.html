@@ -104,6 +104,12 @@
   .act.quiet { border-color: transparent; color: var(--soft); }
   .act.quiet:hover { color: var(--ink); text-decoration: underline; }
   .all { margin-top: 10px; }
+  .gist { font-size: 1.06rem; font-weight: 700; margin: 8px 0 0; max-width: 40em; overflow-wrap: anywhere; }
+  .pts { margin: 8px 0 0; padding-left: 1.3em; max-width: 42em; } .pts li { margin: 3px 0; overflow-wrap: anywhere; }
+  .todo { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--green-bg); max-width: 44em; overflow-wrap: anywhere; } .todo b { color: var(--green); margin-right: 8px; }
+  .todo.need { background: var(--amber-bg); } .todo.need b { color: var(--amber); }
+  #newsum p { margin: 2px 0 18px; max-width: 44em; } #newsum h2 { margin-bottom: 0; }
+  .row.seen h3, .row.seen .gist { font-weight: 400; color: var(--soft); }
   .empty { padding: 36px 22px; color: var(--soft); margin: 0; }
   .hint { color: var(--soft); font-size: .94rem; margin: 18px 0 0; }
   footer { margin: 44px 0 56px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: .94rem; }
@@ -187,6 +193,8 @@
     h3 { font-size: 1.06rem; }
     .act { padding: 4px 14px; }
   }
+  @media (max-width: 420px) { .tabs .mid { display: none; } }
+  @media (max-width: 350px) { .tabs button { font-size: .82rem; padding: 10px 2px; } }
 </style>
 </head>
 <body>
@@ -195,7 +203,8 @@
     <h1>美德糕餅舖 補助與法規情報</h1>
     <p class="updated"><span id="updated"></span><span id="badsrc" hidden>・<a href="#srcbox" id="badlink"></a></span></p>
     <div class="tabs" role="tablist" aria-label="內容">
-      <button role="tab" id="t-info" aria-controls="p-info" aria-selected="true">補助・比賽<span class="wide">・展覽</span></button>
+      <button role="tab" id="t-info" aria-controls="p-info" aria-selected="true">補助<span class="mid">・比賽</span><span class="wide">・展覽</span></button>
+      <button role="tab" id="t-new" aria-controls="p-new" aria-selected="false" tabindex="-1">新法重點</button>
       <button role="tab" id="t-law" aria-controls="p-law" aria-selected="false" tabindex="-1">相關法規</button>
       <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">自我檢查</button>
       <button role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false" tabindex="-1">文案檢查</button>
@@ -227,6 +236,21 @@
         </details>
         <div id="info"></div>
         <p class="hint">截止日、金額與資格由程式或人工從公告整理，「可能符合」只是初步判斷，申請前請看原公告。您的標記只存在這台裝置的瀏覽器。</p>
+      </div>
+    </section>
+
+    <section id="p-new" role="tabpanel" aria-labelledby="t-new" class="layout" hidden>
+      <div class="rail">
+        <div class="find"><input type="search" id="nq" placeholder="例如：塑膠袋、包裝" aria-label="搜尋新法重點"></div>
+        <div class="cats" id="ngroups" role="group" aria-label="和店裡的關係"></div>
+        <div class="opts open">
+          <label><input type="checkbox" id="unread">只看還沒看過的</label>
+        </div>
+      </div>
+      <div class="out">
+        <div id="newsum"></div>
+        <div id="newlist"></div>
+        <p class="hint">範圍是環境部、食品藥物管理署的消息，加上「相關法規」裡追蹤的法規，超過 3 個月會自動移出。重點依公告原文整理，不是法律意見，實際規定以原公告為準。看過的紀錄只存在這台裝置的瀏覽器。</p>
       </div>
     </section>
 
@@ -351,7 +375,7 @@
   if (hours > 36) { $('stale').hidden = false; $('stale').textContent = '資料已經 ' + Math.floor(hours / 24) + ' 天沒有更新。' + (location.protocol === 'file:' ? '請確認電腦有開機並連上網路，或執行「立即更新.cmd」。' : '請到 GitHub 的 Actions 頁面查看「每日更新」是否失敗。'); }
 
   // ---- 分頁 ----
-  var tabs = [$('t-info'), $('t-law'), $('t-check'), $('t-copy')], HASH = ['#info', '#law', '#check', '#copy'];
+  var tabs = [$('t-info'), $('t-new'), $('t-law'), $('t-check'), $('t-copy')], HASH = ['#info', '#new', '#law', '#check', '#copy'];
   function show(i, focus) {
     tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); });
     try { history.replaceState(null, '', HASH[i]); } catch (e) {}
@@ -612,6 +636,91 @@
   }
   $('lq').addEventListener('input', renderLaws);
   renderLaws();
+  // ---- 新法重點 ----
+  // 人工讀過公告原文後整理。k 是公告網址裡的代號；r：shop 和店裡有關、maybe 看情況、other 其他產業
+  // g 主旨、p 重點、t 店裡要做的事、need 為 true 代表需要改做法。新公告還沒整理時，頁面會自動標示
+  var SAME = '環境部在預告時說明，這次是配合母法修正，對民眾權益沒有實質影響。';
+  var WORDING = '環境部在預告時說明，這次是單純文字修正，沒有改變實質內容。';
+  var BRIEF = {
+    'metaid=170123': { r: 'shop', g: '購物塑膠袋規定換了法源依據，西點麵包店仍然不能免費給塑膠袋。', p: ['「西點麵包店業」在限制名單內，包含零售麵包、西點、蛋糕、餅乾的店家。', '袋子要另外收費，也不能把袋子的錢算進商品售價。', '直接裝食品的塑膠袋不受限制。', SAME], t: '做法不變。結帳時提袋另外計價，並確認收銀人員都知道。' },
+    'metaid=169952': { r: 'shop', g: '網購包裝規定刪除第 8 項、第 9 項，其他規定照舊。', p: ['這次只刪除兩項，公告沒有新增要求。', '依據改為《資源循環推動法》第 18 條、第 19 條。', SAME], t: '做法不變。宅配用的紙箱、袋子和緩衝材，繼續照原本的材質規定採購。' },
+    'metaid=170063': { r: 'shop', g: '禁用 PVC 包材的規定修正用詞定義，塑膠襯墊和泡殼仍在管制範圍。', p: ['塑膠襯墊：放在外包裝裡，用來緩衝和保護產品的無蓋包材。', '泡殼：塑膠平板加工成形，用來保護和陳列產品的包材。', '製造、輸入、販賣的業者都在定義內，贈送和獎品兌換也算販賣。', SAME], t: '做法不變。買內襯、透明盒、吸塑盒時，先向賣家確認不是 PVC，進口包材也一樣。' },
+    'metaid=169558': { r: 'maybe', g: '免洗餐具規定刪除第 4 項，其他規定照舊。', p: ['公告只有刪除第 4 項，沒有新增要求。', SAME], t: '沒有內用的門市不用處理。到百貨、量販店設櫃前，再確認場地的規定。' },
+    'metaid=169753': { r: 'maybe', g: '一次用塑膠吸管的規定只換了法源依據。', p: ['依據改為《資源循環推動法》第 18 條第 2 項。', '公告沒有提到要改限制對象或實施方式。', SAME], t: '沒有提供吸管就不用處理。' },
+    'metaid=170090': { r: 'other', g: '回收補貼的申請辦法修正「再生料」等用詞和附表。', p: ['對象是申請回收清除處理補貼的機構。', WORDING], t: '不用處理。' },
+    'metaid=170039': { r: 'other', g: '申請再生利用計畫書的公告改了名稱，並列出計畫書要寫的內容。', p: ['對象是要把未公告項目申請為再生資源的業者。', '計畫書要寫基本資料、清運貯存、技術和經濟可行性。', SAME], t: '不用處理。' },
+    'metaid=170016': { r: 'other', g: '再生資源項目及管理方式的附表，配合母法修正。', p: ['對象是再生資源的產生、清運和再利用業者。', SAME], t: '不用處理。' },
+    'metaid=169662': { r: 'other', g: '再生資源再生利用管理辦法，修正授權的法律名稱和條次。', p: ['對象是再生利用和清運業者。', SAME], t: '不用處理。' },
+    'metaid=169322': { r: 'other', g: '廢容器回收、貯存、清除、處理的標準，修正引用條次並刪除過期條文。', p: ['對象是回收和處理廢容器的業者。', '刪除第 10 條、第 12 條。', WORDING], t: '不用處理。這一則沒有更動容器商品的申報和繳費規定。' }
+  };
+  var REL = { shop: '和店裡有關', maybe: '看情況', other: '其他產業', none: '還沒整理' }, ng = 'all', seen = {};
+  try { seen = JSON.parse(localStorage.getItem('meide-newlaw') || '{}'); } catch (e) {}
+  var since = new Date(today); since.setMonth(since.getMonth() - 3);
+  function recent(s) { var x = d(s); return !!x && x >= since; }
+  function briefOf(u) { var m = /metaid=\d+/.exec(u || ''); return m && BRIEF[m[0]]; }
+  var fresh = news.filter(function (n) { return recent(n.date); }).map(function (n) {
+    return { title: n.title, url: n.url, date: n.date, org: n.org, draft: n.draft, b: briefOf(n.url), law: laws.filter(function (l) { return n.title.indexOf('「' + l.name + '」') >= 0; })[0] };
+  });
+  // 追蹤中的法規如果也在 3 個月內修正或預告，而消息裡沒有，就補進來
+  laws.forEach(function (l) {
+    if (fresh.some(function (f) { return f.law === l; })) return;
+    if (recent(l.date)) fresh.push({ title: l.name, url: l.gazette || l.url, date: l.date, org: l.org, b: briefOf(l.gazette), law: l });
+    else if (recent(l.draftDate)) fresh.push({ title: '預告修正「' + l.name + '」', url: l.draftUrl, date: l.draftDate, org: l.org, draft: true, b: briefOf(l.draftUrl), law: l });
+  });
+  fresh.sort(by(function (f) { return f.date; }, -1));
+  function rel(f) { return f.b ? f.b.r : 'none'; }
+  function copyOut(text, ok) {
+    function fail() { toast('這個瀏覽器不能自動複製，請改用選取文字的方式。'); }
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(text).then(function () { toast(ok); }, fail);
+  }
+  function freshRow(f) {
+    var o = row(), c = o.c, h = el('h3'), b = f.b, s = !!seen[f.url]; o.r.classList.toggle('seen', s);
+    if (f.draft) h.appendChild(el('span', 'tag amber', '預告草案'));
+    h.appendChild(el('span', 'tag' + (b ? '' : ' amber'), REL[rel(f)]));
+    h.appendChild(document.createTextNode(b ? b.g : f.title)); c.appendChild(h);
+    c.appendChild(el('p', 'meta', full(f.date) + '・' + f.org));
+    if (b) {
+      var u = el('ul', 'pts'); b.p.forEach(function (x) { u.appendChild(el('li', '', x)); }); c.appendChild(u);
+      var t = el('p', 'todo' + (b.need ? ' need' : '')); t.appendChild(el('b', '', '店裡要做的事')); t.appendChild(document.createTextNode(b.t)); c.appendChild(t);
+      c.appendChild(el('p', 'meta', '公告名稱：' + f.title));
+    } else {
+      c.appendChild(el('p', 'note', '這則剛公告，重點還沒整理，請先看原公告。'));
+      if (f.law) c.appendChild(el('p', 'note', '這項法規原本管的是：' + f.law.note));
+    }
+    var a = el('div', 'acts'); a.appendChild(link('看原公告', f.url, 'act'));
+    if (f.law && f.law.url !== f.url) a.appendChild(link('看完整法規', f.law.url, 'act'));
+    var k = el('button', 'act', b ? '複製重點' : '複製整理請求給 Claude'); k.type = 'button';
+    k.onclick = function () {
+      if (b) copyOut([b.g, full(f.date) + ' ' + f.org].concat(b.p.map(function (x) { return '• ' + x; }), '店裡要做的事：' + b.t, '原公告：' + f.url).join('\n'), '已複製重點');
+      else copyOut('請讀這則公告，整理成美德情報網站「新法重點」的內容：主旨、重點、店裡要做的事。\n' + f.title + '\n' + f.url, '已複製，貼給 Claude 就可以');
+    };
+    a.appendChild(k);
+    var m = el('button', 'act quiet', s ? '改回沒看過' : '標為看過'); m.type = 'button';
+    m.onclick = function () {
+      var i = Array.prototype.indexOf.call($('newlist').querySelectorAll('article'), o.r), y = window.scrollY;
+      if (seen[f.url]) delete seen[f.url]; else seen[f.url] = iso(today);
+      try { localStorage.setItem('meide-newlaw', JSON.stringify(seen)); } catch (e) {}
+      renderNew(); window.scrollTo(0, y); var r = $('newlist').querySelectorAll('article'), n = r[Math.min(i, r.length - 1)], q = n && n.querySelector('.quiet'); if (q) q.focus({ preventScroll: true });
+    };
+    a.appendChild(m); c.appendChild(a); return o.r;
+  }
+  function renderNew() {
+    var q = $('nq').value.trim().toLowerCase(), box = $('newlist'), sum = $('newsum'); box.textContent = sum.textContent = '';
+    var need = fresh.filter(function (f) { return f.b && f.b.need; }).length, none = fresh.filter(function (f) { return !f.b; }).length, shop = fresh.filter(function (f) { return rel(f) === 'shop'; }).length;
+    if (fresh.length) {
+      sum.appendChild(el('h2', '', need ? '有 ' + need + ' 則需要店裡調整做法' : none ? '有 ' + none + ' 則新公告還沒整理' : '這 3 個月的新法規，店裡都不用改做法'));
+      sum.appendChild(el('p', 'meta', full(iso(since)) + ' 到今天共 ' + fresh.length + ' 則，' + shop + ' 則和店裡有關' + (need && none ? '，' + none + ' 則還沒整理' : '') + '。'));
+    }
+    var L = fresh.filter(function (f) { return (!$('unread').checked || !seen[f.url]) && (!q || (f.title + (f.b ? f.b.g + f.b.p.join('') + f.b.t : '')).toLowerCase().indexOf(q) >= 0); });
+    var of = function (g) { return L.filter(function (f) { return rel(f) === g; }); }, G = ['none', 'shop', 'maybe', 'other'].filter(function (g) { return g !== 'none' || none; });
+    cats($('ngroups'), [['all', '全部', L.length]].concat(G.map(function (g) { return [g, REL[g], of(g).length]; })), ng, function (g) { ng = g; renderNew(); });
+    G.forEach(function (g) { if (ng === 'all' || ng === g) section(box, REL[g], of(g), freshRow); });
+    if (!box.children.length) { var e = el('div', 'list'); e.appendChild(el('p', 'empty', !fresh.length ? '近 3 個月沒有新的法規消息。' : q ? '沒有符合的公告。換個關鍵字試試。' : $('unread').checked ? '這裡都看過了。' : '這一類沒有新公告。')); box.appendChild(e); }
+  }
+  $('nq').addEventListener('input', renderNew); $('unread').addEventListener('input', renderNew);
+  renderNew();
+
   // ---- 自我檢查 ----
   var list = arr(D.checks), cg = 'all', cnames = [], done = {};
   try { done = JSON.parse(localStorage.getItem('meide-checks') || '{}'); } catch (e) {}
