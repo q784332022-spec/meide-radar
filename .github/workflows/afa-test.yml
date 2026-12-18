@@ -15,6 +15,7 @@ jobs:
       - name: 試各種連線方式
         shell: bash
         run: |
+          set +e +o pipefail
           P='cht/index.php?code=list&ids=307'
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
           try() {
