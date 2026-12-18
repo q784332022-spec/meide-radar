@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     defaults:
       run:
         shell: powershell
@@ -63,7 +63,26 @@ jobs:
         with:
           path: _site
 
+      # 發布偶爾會遇到 GitHub 暫時不穩，失敗就等一下再試，最多試 3 次
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: 發布失敗，等 1 分鐘再試
+        if: steps.deploy.outcome == 'failure'
+        run: Start-Sleep -Seconds 60
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: 還是失敗，等 3 分鐘再試
+        if: steps.deploy2.outcome == 'failure'
+        run: Start-Sleep -Seconds 180
+
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: 回報 LINE 通知失敗

@@ -1,0 +1,33 @@
+name: 測試農糧署連線
+
+# 只測試從 GitHub（國外主機）能不能抓到農糧署新聞，不改任何資料
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 試各種連線方式
+        shell: bash
+        run: |
+          P='cht/index.php?code=list&ids=307'
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          try() {
+            name="$1"; url="$2"
+            out=$(curl -s -L --compressed --max-time 25 -A "$UA" -o /tmp/p.html -w '%{http_code} %{time_total}s' "$url" 2>&1)
+            n=$(grep -o 'agricultural-news' /tmp/p.html 2>/dev/null | wc -l)
+            t=$(grep -o '115年農業策略聯盟\|農糧署持續推動\|蓬萊米' /tmp/p.html 2>/dev/null | wc -l)
+            echo "RESULT | $name | $out | 列表格式=$n | 標題=$t"
+            rm -f /tmp/p.html
+          }
+          try "直接 https"        "https://www.afa.gov.tw/$P"
+          try "直接 http"         "http://www.afa.gov.tw/$P"
+          try "不加 www"          "https://afa.gov.tw/$P"
+          try "Google 翻譯代理"    "https://www-afa-gov-tw.translate.goog/$P&_x_tr_sl=zh-TW&_x_tr_tl=zh-TW&_x_tr_hl=zh-TW"
+          try "Jina 讀取服務"      "https://r.jina.ai/https://www.afa.gov.tw/$P"
+          echo "IP 位置:"; curl -s --max-time 10 https://ipinfo.io/country || true
