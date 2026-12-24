@@ -1,6 +1,6 @@
 {
     "shop":  "美德糕餅舖",
-    "updated":  "2026-12-23T09:30:11",
+    "updated":  "2026-12-24T09:23:57",
     "items":  [
                   {
                       "title":  "2027城市麵包大賽－台灣代表選拔賽",
@@ -442,7 +442,7 @@
                                   "食品烘焙"
                               ],
                       "detailRead":  true,
-                      "firstSeen":  "2026-12-23",
+                      "firstSeen":  "2026-12-24",
                       "baseline":  true,
                       "related":  [
 
@@ -472,7 +472,7 @@
                                   "食品烘焙"
                               ],
                       "detailRead":  true,
-                      "firstSeen":  "2026-12-23",
+                      "firstSeen":  "2026-12-24",
                       "baseline":  true,
                       "related":  [
 
@@ -587,40 +587,6 @@
                       "checked":  null
                   },
                   {
-                      "title":  "桃市「美德糕餅舖」新廠落成 產官攜手打造國門金獎品牌",
-                      "url":  "https://news.google.com/rss/articles/CBMi_gJBVV95cUxOZC1lS2dZRjlkYzFsLU8xNnhZNkNZZFVtLS1IeEFBRTJSTVh5OS1zNjVfajA4b1Z3Zm9QZFptX1IyOTF3TUFJbHVFR0ZQbndLN2NRUnpqZHJReU40cHpNRy1jSy1GMThaLTF2THdvWThRUEY5TmxnZGNRX3ladDdTOTJhRzdkckpKXzJMTmY0RnVUUVZqVGtkM0hfNGRIZW01eW1GbEFtOXZzUE80bE14MktBaEstNzJ6Z0ZxM0dSY1Fydkhid0s0MzJPNGxvX2JWVHA2R0dUX0ZSYWVwWWJnMWtlTi0tcVpxZ0VDSVczYVRDN3dNLVZ0dlNtNy1OTHp0NlQ5dVNqempCNF9wVk1TOUFKWE4yV3ltNGVpZC14VlFRTzhUMVRoeGVfdTh4WTN5YmliOGxnV3hEX3poTmI5QmFxUy1xTEdtY3hvTENzd3FFdHNxSUplQ05nbVhSNzRUXzdFRTA5UjRnNWRmem9ZNENVN2l6cG1xMUtKaENR?oc=5",
-                      "kind":  "店家報導",
-                      "source":  "台灣好新聞",
-                      "sourceId":  "g-shop",
-                      "official":  false,
-                      "viaNews":  true,
-                      "date":  "2026-03-28",
-                      "deadline":  null,
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  4,
-                      "why":  [
-                                  "食品烘焙"
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-15",
-                      "baseline":  true,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
                       "title":  "「美德糕餅舖」新廠落成 產官攜手打造國門金獎品牌",
                       "url":  "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5EUlJGQzhDcTQ0LXhYM25sT1pSY25GTjUzV1R6UW96dE9iR3NyOVNVa1hOZWx5eUo5ZXFvcURzbW9yb3poNkFtOE9uWi16RUNjbDg4?oc=5",
                       "kind":  "店家報導",
@@ -655,14 +621,82 @@
                       "checked":  null
                   },
                   {
-                      "title":  "減碳期 - 中小企業減碳服務站 115年度「商業服務業系統節能專案補助」",
-                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvYXk4YUlkUXhjLXV1RnZWVE9pa0pENU4wN29ZSjI0OGpzR00zU0RXbEd2YjlrQzdDdjUyRndndjE4aDF5d3FUd3ZVOElrYm5UYUZYX2RZZkplLU9BSUVVSA?oc=5",
+                      "title":  "小型企業創新研發(SBIR)",
+                      "url":  "https://news.google.com/rss/articles/CBMinAJBVV95cUxPWkktRnFYNFZDVmZudC16RDZvM2ZmX1BxNWV5N1pfWF82Q1NQQU5DczBjOVJFOEIxRGFjangzczJpa2hCb1pzd2FKYl9LbHh5RHVjWk9ZWVRSLVNiR29wT2JGNmk2VjlXMXJGTV9STDBEU3dHREpuT05wbmdpWmtyTTVOV3NOSmU2QU0yZ29UX1hnWlJjVGQzNVJBc09ueEZpUTlhamNMR3dFeE5icWh4bTdHMFJET2x5VkpGajMwU0ZNeG1XMGNLc0pBN1MydXg2NEs4dzRkVGhGTUJTUXF4cjRFcmNzYjJ4WGZFVWlPbGp6cXd1aFFkSzR0NGxWQVlzeDRSTjU4Yjh6RnZ5TG5LZnZVYTY5cm1mWlJDLQ?oc=5",
                       "kind":  "補助",
                       "source":  "經濟部中小及新創企業署",
                       "sourceId":  "g-sme",
                       "official":  true,
                       "viaNews":  true,
-                      "date":  "2026-12-11",
+                      "date":  "2026-12-23",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  4,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-24",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "桃市「美德糕餅舖」新廠落成 產官攜手打造國門金獎品牌",
+                      "url":  "https://news.google.com/rss/articles/CBMi_gJBVV95cUxOZC1lS2dZRjlkYzFsLU8xNnhZNkNZZFVtLS1IeEFBRTJSTVh5OS1zNjVfajA4b1Z3Zm9QZFptX1IyOTF3TUFJbHVFR0ZQbndLN2NRUnpqZHJReU40cHpNRy1jSy1GMThaLTF2THdvWThRUEY5TmxnZGNRX3ladDdTOTJhRzdkckpKXzJMTmY0RnVUUVZqVGtkM0hfNGRIZW01eW1GbEFtOXZzUE80bE14MktBaEstNzJ6Z0ZxM0dSY1Fydkhid0s0MzJPNGxvX2JWVHA2R0dUX0ZSYWVwWWJnMWtlTi0tcVpxZ0VDSVczYVRDN3dNLVZ0dlNtNy1OTHp0NlQ5dVNqempCNF9wVk1TOUFKWE4yV3ltNGVpZC14VlFRTzhUMVRoeGVfdTh4WTN5YmliOGxnV3hEX3poTmI5QmFxUy1xTEdtY3hvTENzd3FFdHNxSUplQ05nbVhSNzRUXzdFRTA5UjRnNWRmem9ZNENVN2l6cG1xMUtKaENR?oc=5",
+                      "kind":  "店家報導",
+                      "source":  "台灣好新聞",
+                      "sourceId":  "g-shop",
+                      "official":  false,
+                      "viaNews":  true,
+                      "date":  "2026-03-28",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  4,
+                      "why":  [
+                                  "食品烘焙"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-15",
+                      "baseline":  true,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "115年度「商業服務業系統節能專案補助」",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XRkVDcVVZcVU1SVc4ZUZXaHZpU3FzMUxxSE04Vm9PcjdWeWtxZUJMVnRjUXNLTC1ObTVjUVQtam5NYWh6ekdiQUVwXzhwbmY1OFkyY1FmMVhjSy12WnFtcg?oc=5",
+                      "kind":  "補助",
+                      "source":  "經濟部中小及新創企業署",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-10",
                       "deadline":  "2026-08-31",
                       "start":  null,
                       "end":  null,
@@ -678,7 +712,7 @@
                       "need":  {
 
                                },
-                      "firstSeen":  "2026-12-23",
+                      "firstSeen":  "2026-12-24",
                       "baseline":  false,
                       "related":  [
 
@@ -901,7 +935,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "youth",
@@ -910,7 +944,7 @@
                         "read":  20,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "agri",
@@ -919,7 +953,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "sbir",
@@ -928,7 +962,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "sbir-other",
@@ -937,7 +971,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "aoc",
@@ -946,7 +980,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "aoc-news",
@@ -955,7 +989,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "ida",
@@ -964,7 +998,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "trade",
@@ -973,7 +1007,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "trade-biz",
@@ -982,7 +1016,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "afa",
@@ -1000,7 +1034,7 @@
                         "read":  2,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "guild-tp",
@@ -1009,7 +1043,7 @@
                         "read":  19,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "guild-roc",
@@ -1018,16 +1052,16 @@
                         "read":  29,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-sme",
                         "name":  "中小及新創企業署（經 Google 新聞）",
                         "ok":  true,
                         "read":  100,
-                        "kept":  6,
+                        "kept":  7,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-tycg",
@@ -1036,7 +1070,7 @@
                         "read":  100,
                         "kept":  6,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-afa",
@@ -1045,16 +1079,16 @@
                         "read":  29,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-contest",
                         "name":  "糕餅伴手禮比賽（新聞）",
                         "ok":  true,
-                        "read":  35,
+                        "read":  38,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-annual",
@@ -1063,16 +1097,16 @@
                         "read":  9,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-expo",
                         "name":  "食品烘焙展覽（新聞）",
                         "ok":  true,
-                        "read":  23,
+                        "read":  24,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     },
                     {
                         "id":  "g-shop",
@@ -1081,7 +1115,7 @@
                         "read":  12,
                         "kept":  4,
                         "error":  null,
-                        "lastOk":  "2026-12-23T09:30:11"
+                        "lastOk":  "2026-12-24T09:23:57"
                     }
                 ],
     "laws":  [
@@ -1309,7 +1343,7 @@
                      "draftDate":  null,
                      "draftUrl":  null,
                      "captcha":  false,
-                     "ok":  false,
+                     "ok":  true,
                      "changedOn":  null,
                      "previousDate":  null
                  },
@@ -1771,6 +1805,13 @@
                  }
              ],
     "lawNews":  [
+                    {
+                        "title":  "修正「罕見疾病特殊營養食品品目及適應症」，並自即日生效。",
+                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31811\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
+                        "date":  "2026-12-23",
+                        "org":  "食品藥物管理署",
+                        "draft":  false
+                    },
                     {
                         "title":  "發布修正「食品中污染物質及毒素衛生標準」第六條及第三條附表一",
                         "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31813\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
