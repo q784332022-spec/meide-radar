@@ -1,6 +1,6 @@
 {
     "shop":  "美德糕餅舖",
-    "updated":  "2027-01-01T09:27:38",
+    "updated":  "2027-01-02T09:19:49",
     "items":  [
                   {
                       "title":  "【公告】116年度「桃園市政府經濟發展局獎勵中小企業參與工商展覽補助計畫」開放申請",
@@ -250,40 +250,6 @@
                       "checked":  "2026-12-16"
                   },
                   {
-                      "title":  "【重要公告】116年度SBIR申請系統版本更新通知",
-                      "url":  "https://www.sbir.org.tw/news/main_content?id=12480",
-                      "kind":  "補助",
-                      "source":  "經濟部 SBIR 計畫",
-                      "sourceId":  "sbir",
-                      "official":  true,
-                      "viaNews":  false,
-                      "date":  "2026-12-29",
-                      "deadline":  "2027-01-01",
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  2,
-                      "why":  [
-
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-30",
-                      "baseline":  false,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
                       "title":  "【近期活動】116年度服務業創新研發計畫(SIIR)徵件中",
                       "url":  "https://news.google.com/rss/articles/CBMic0FVX3lxTE1YUk5vcFFKVTJHR3NIRDlpUVhYN2l2Mm9TY3czNElXb2hvTW1LVEdhVFhpXzBhckVKMU9tYnpiZzBmQ2FFZ0tQRDBrOFp0amxWN1FlZkRwRUJfWkFnN0tQaDJKdG5KVE9pOEhVU1BmRmQ0bzg?oc=5",
                       "kind":  "補助",
@@ -399,36 +365,6 @@
                       "checked":  "2026-12-16"
                   },
                   {
-                      "title":  "FOOD TAIPEI 2027 台北國際食品展",
-                      "url":  "https://www.foodtaipei.com.tw/zh-tw/index.html",
-                      "kind":  "展覽",
-                      "source":  "外貿協會",
-                      "sourceId":  "pinned",
-                      "official":  false,
-                      "viaNews":  false,
-                      "date":  null,
-                      "deadline":  null,
-                      "start":  "2027-06-23",
-                      "end":  "2027-06-25",
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  6,
-                      "why":  [
-                                  "食品烘焙"
-                              ],
-                      "detailRead":  true,
-                      "firstSeen":  "2027-01-01",
-                      "baseline":  true,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
                       "title":  "2027 台北國際烘焙暨設備展（TIBS）",
                       "url":  "https://www.tibs.org.tw/exhibitor.asp",
                       "kind":  "展覽",
@@ -448,7 +384,37 @@
                                   "食品烘焙"
                               ],
                       "detailRead":  true,
-                      "firstSeen":  "2027-01-01",
+                      "firstSeen":  "2027-01-02",
+                      "baseline":  true,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "FOOD TAIPEI 2027 台北國際食品展",
+                      "url":  "https://www.foodtaipei.com.tw/zh-tw/index.html",
+                      "kind":  "展覽",
+                      "source":  "外貿協會",
+                      "sourceId":  "pinned",
+                      "official":  false,
+                      "viaNews":  false,
+                      "date":  null,
+                      "deadline":  null,
+                      "start":  "2027-06-23",
+                      "end":  "2027-06-25",
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  6,
+                      "why":  [
+                                  "食品烘焙"
+                              ],
+                      "detailRead":  true,
+                      "firstSeen":  "2027-01-02",
                       "baseline":  true,
                       "related":  [
 
@@ -485,7 +451,11 @@
                       "firstSeen":  "2026-12-31",
                       "baseline":  false,
                       "related":  [
-
+                                      {
+                                          "title":  "公告116年度經濟部中小及新創企業署「小型企業創新研發計畫(SBIR)」申請須知修訂",
+                                          "url":  "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9CLUtDeGlqYnFNY2JSX3daZ2licG9wR0JIM3JfdUM2MVB3LU8wSXh2V0M3V0VqQmRINE9scjdYMmRjaVBHaG40QU95VS1Bc2pHU2FhWVBfTQ?oc=5",
+                                          "date":  "2026-12-30"
+                                      }
                                   ],
                       "ask":  null,
                       "tip":  null,
@@ -527,14 +497,49 @@
                       "checked":  null
                   },
                   {
-                      "title":  "桃園指標品牌「美德糕餅舖」新廠落成 董事長鍾得保暢談斜槓人生辛苦點滴",
-                      "url":  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55dENXM21pMEZCU2x5NVYzLWltR0M0VTFfeHRId2FDN1FxNkJGREFxS0Fubk1CZmtyX055MUNwZVdQdXQ2SXB4X1V3RU0?oc=5",
+                      "title":  "桃園伴手禮買什麼？5間在地名店曝光 生乳燒、花生糖都上榜",
+                      "url":  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1MWllnLXRob3owQUNURjhSR09KYlZVZnVlWUpuN21jOFhDOC1FQUV0aFdBSW96RTBUUU1YQi1vMHFGcDl6N1kwQTFZMW4?oc=5",
                       "kind":  "店家報導",
                       "source":  "桃園電子報",
                       "sourceId":  "g-shop",
                       "official":  false,
                       "viaNews":  true,
-                      "date":  "2026-04-01",
+                      "date":  "2026-05-27",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  7,
+                      "why":  [
+                                  "食品烘焙",
+                                  "桃園"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2027-01-02",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "桃園美德糕餅舖新廠落成 智慧化生產打造國門金獎品牌",
+                      "url":  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9panZ0R3N0RURPeU1uWEZUYWpaVmVUUVpXbFA3aGxUX2ptbjNLQ3E5VVZ3UmhRSW1hUGxxUDZhTkU2NlZsRHV2QmlHd3Rvbl9fRXVGVkdwVURNRXVIX0HSAUtBVV95cUxNXzdzOVVGN0hkMktiTnU5dmY5VG1DNDQ1Um9oSWJBZ3VjSjNKX1hVZG5FSlhaVDZOT3B3M05oSGZ1QmdUVzlMblNWYkU?oc=5",
+                      "kind":  "店家報導",
+                      "source":  "ETtoday新聞雲",
+                      "sourceId":  "g-shop",
+                      "official":  false,
+                      "viaNews":  true,
+                      "date":  "2026-03-28",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
@@ -562,14 +567,14 @@
                       "checked":  null
                   },
                   {
-                      "title":  "桃園美德糕餅舖新廠落成 智慧化生產打造國門金獎品牌",
-                      "url":  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9panZ0R3N0RURPeU1uWEZUYWpaVmVUUVpXbFA3aGxUX2ptbjNLQ3E5VVZ3UmhRSW1hUGxxUDZhTkU2NlZsRHV2QmlHd3Rvbl9fRXVGVkdwVURNRXVIX0HSAUtBVV95cUxNXzdzOVVGN0hkMktiTnU5dmY5VG1DNDQ1Um9oSWJBZ3VjSjNKX1hVZG5FSlhaVDZOT3B3M05oSGZ1QmdUVzlMblNWYkU?oc=5",
+                      "title":  "桃園指標品牌「美德糕餅舖」新廠落成 董事長鍾得保暢談斜槓人生辛苦點滴",
+                      "url":  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55dENXM21pMEZCU2x5NVYzLWltR0M0VTFfeHRId2FDN1FxNkJGREFxS0Fubk1CZmtyX055MUNwZVdQdXQ2SXB4X1V3RU0?oc=5",
                       "kind":  "店家報導",
-                      "source":  "ETtoday新聞雲",
+                      "source":  "桃園電子報",
                       "sourceId":  "g-shop",
                       "official":  false,
                       "viaNews":  true,
-                      "date":  "2026-03-28",
+                      "date":  "2026-04-01",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
@@ -632,22 +637,23 @@
                       "checked":  null
                   },
                   {
-                      "title":  "小型企業創新研發(SBIR)",
-                      "url":  "https://news.google.com/rss/articles/CBMinAJBVV95cUxPWkktRnFYNFZDVmZudC16RDZvM2ZmX1BxNWV5N1pfWF82Q1NQQU5DczBjOVJFOEIxRGFjangzczJpa2hCb1pzd2FKYl9LbHh5RHVjWk9ZWVRSLVNiR29wT2JGNmk2VjlXMXJGTV9STDBEU3dHREpuT05wbmdpWmtyTTVOV3NOSmU2QU0yZ29UX1hnWlJjVGQzNVJBc09ueEZpUTlhamNMR3dFeE5icWh4bTdHMFJET2x5VkpGajMwU0ZNeG1XMGNLc0pBN1MydXg2NEs4dzRkVGhGTUJTUXF4cjRFcmNzYjJ4WGZFVWlPbGp6cXd1aFFkSzR0NGxWQVlzeDRSTjU4Yjh6RnZ5TG5LZnZVYTY5cm1mWlJDLQ?oc=5",
+                      "title":  "新聞資訊- 中小企業減碳服務站不只補車主桃園創新補助機車行每輛500元第一線車行助攻汰舊換新",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1pSmt6TUZFNnFvMjE2RUNNbU5TMHRhYl9sTkJhb3VTa1NEWVFjaTE0eVhnakxrM1hDU2w1MXdrZ0ZCQTNyNDVvOWZtY3g2SnNBenN6ZkwxOXRpWkI0Uy05aw?oc=5",
                       "kind":  "補助",
                       "source":  "中小及新創企業署",
                       "sourceId":  "g-sme",
                       "official":  true,
                       "viaNews":  true,
-                      "date":  "2026-12-23",
+                      "date":  "2026-12-04",
                       "deadline":  null,
                       "start":  null,
                       "end":  null,
                       "amount":  null,
                       "eligibility":  null,
                       "summary":  "",
-                      "score":  4,
+                      "score":  5,
                       "why":  [
+                                  "桃園",
                                   "中小企業／店家"
                               ],
                       "detailRead":  true,
@@ -655,7 +661,7 @@
                       "need":  {
 
                                },
-                      "firstSeen":  "2026-12-24",
+                      "firstSeen":  "2027-01-02",
                       "baseline":  false,
                       "related":  [
 
@@ -666,10 +672,10 @@
                       "checked":  null
                   },
                   {
-                      "title":  "美德糕餅舖八德新廠落成 智慧轉型盼接軌國際商機",
-                      "url":  "https://news.google.com/rss/articles/CBMi3AJBVV95cUxOS3ZBbnp5ZEc2THM5TW5OMnZaR0V2RmNOcUwxNkEzSHlaRFdSSHJzNkc2Wlg2aXAtUVg0RlJSVTJJQ0FZNnN3MnpzUG5pMWNiMjNXVG82Q0FFT3BxbEp1bXI4QlYxNVNtZGJtSmdUTjZXUnNONVFTb0RIb3pJRndqb3ZkY3NGZFR2UnN0TGdfSnkzSGhFSjNZYnhQUzZUUzVReDY3RmF0YWg1LTBUWV9nZFZGS2Zpa1h3RllsSndBbXVCUnVhSVdsMVg5c1JVOGpEZFRpaU5md3VfaUw5RVEwYllPNXBXZDVnQnJBSk53Mi1RZGE0TFJhMG0tOHBYRk82VmtkdEdjeUZBNWlzaVhyQ1lta0ZJVVE5Y1hQa3p2b3VMOWNPTmFRSjA3RXZtaUhKaWo1WWtUYncybU11UmVGajZ2REVmS0RfckRGQnl3M2pjbVpLRnhmMWZ6ZjQ?oc=5",
+                      "title":  "「美德糕餅舖」新廠落成 產官攜手打造國門金獎品牌",
+                      "url":  "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5EUlJGQzhDcTQ0LXhYM25sT1pSY25GTjUzV1R6UW96dE9iR3NyOVNVa1hOZWx5eUo5ZXFvcURzbW9yb3poNkFtOE9uWi16RUNjbDg4?oc=5",
                       "kind":  "店家報導",
-                      "source":  "Yahoo新聞",
+                      "source":  "台灣好報",
                       "sourceId":  "g-shop",
                       "official":  false,
                       "viaNews":  true,
@@ -734,10 +740,10 @@
                       "checked":  null
                   },
                   {
-                      "title":  "「美德糕餅舖」新廠落成 產官攜手打造國門金獎品牌",
-                      "url":  "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5EUlJGQzhDcTQ0LXhYM25sT1pSY25GTjUzV1R6UW96dE9iR3NyOVNVa1hOZWx5eUo5ZXFvcURzbW9yb3poNkFtOE9uWi16RUNjbDg4?oc=5",
+                      "title":  "美德糕餅舖八德新廠落成 智慧轉型盼接軌國際商機",
+                      "url":  "https://news.google.com/rss/articles/CBMi3AJBVV95cUxOS3ZBbnp5ZEc2THM5TW5OMnZaR0V2RmNOcUwxNkEzSHlaRFdSSHJzNkc2Wlg2aXAtUVg0RlJSVTJJQ0FZNnN3MnpzUG5pMWNiMjNXVG82Q0FFT3BxbEp1bXI4QlYxNVNtZGJtSmdUTjZXUnNONVFTb0RIb3pJRndqb3ZkY3NGZFR2UnN0TGdfSnkzSGhFSjNZYnhQUzZUUzVReDY3RmF0YWg1LTBUWV9nZFZGS2Zpa1h3RllsSndBbXVCUnVhSVdsMVg5c1JVOGpEZFRpaU5md3VfaUw5RVEwYllPNXBXZDVnQnJBSk53Mi1RZGE0TFJhMG0tOHBYRk82VmtkdEdjeUZBNWlzaVhyQ1lta0ZJVVE5Y1hQa3p2b3VMOWNPTmFRSjA3RXZtaUhKaWo1WWtUYncybU11UmVGajZ2REVmS0RfckRGQnl3M2pjbVpLRnhmMWZ6ZjQ?oc=5",
                       "kind":  "店家報導",
-                      "source":  "台灣好報",
+                      "source":  "Yahoo新聞",
                       "sourceId":  "g-shop",
                       "official":  false,
                       "viaNews":  true,
@@ -758,6 +764,40 @@
 
                                },
                       "firstSeen":  "2026-12-27",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "小型企業創新研發(SBIR)",
+                      "url":  "https://news.google.com/rss/articles/CBMinAJBVV95cUxPWkktRnFYNFZDVmZudC16RDZvM2ZmX1BxNWV5N1pfWF82Q1NQQU5DczBjOVJFOEIxRGFjangzczJpa2hCb1pzd2FKYl9LbHh5RHVjWk9ZWVRSLVNiR29wT2JGNmk2VjlXMXJGTV9STDBEU3dHREpuT05wbmdpWmtyTTVOV3NOSmU2QU0yZ29UX1hnWlJjVGQzNVJBc09ueEZpUTlhamNMR3dFeE5icWh4bTdHMFJET2x5VkpGajMwU0ZNeG1XMGNLc0pBN1MydXg2NEs4dzRkVGhGTUJTUXF4cjRFcmNzYjJ4WGZFVWlPbGp6cXd1aFFkSzR0NGxWQVlzeDRSTjU4Yjh6RnZ5TG5LZnZVYTY5cm1mWlJDLQ?oc=5",
+                      "kind":  "補助",
+                      "source":  "中小及新創企業署",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-23",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  4,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-24",
                       "baseline":  false,
                       "related":  [
 
@@ -800,6 +840,108 @@
                       "tip":  null,
                       "unsure":  null,
                       "checked":  null
+                  },
+                  {
+                      "title":  "【創業補給站】SBIR 計畫書怎麼寫？2026 申請格式、審查重點與常見未獲推薦原因",
+                      "url":  "https://news.google.com/rss/articles/CBMickFVX3lxTFBZV2RnbmtTTGlEVXI4NHJCMXc3emhuMUF1R2U4dEtxWTE1dGpSc01tV3ZvV1lwa2FqTWJUamRXaXVLSU9FaFRpOVh5QzNmcUw1aVo5TkFCMVU1bmFlV3J1V2tLTnJ6dkhDTDNUNGxFZ0cydw?oc=5",
+                      "kind":  "補助",
+                      "source":  "新創圓夢網",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-04",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  2,
+                      "why":  [
+
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-20",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "1結案報告繳交函稿_潛力新創i3guFR.docx - SBIR",
+                      "url":  "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQS2xwQU5BdXRZT2JUb0xuN0k2aGdpWDhuWlNqdHZRMklwMk9NNzNDQUNnYW5ycjdpRTlXNkYtRWtDQ2dTRzRRNGs5R19VU1JJQk40UFlLSnZaaENzb2MwY1ZmaXBjcVU2NnFmc1J1WnNlVWFKUzcyOFZEeTlVTnozQkdJSHlzcmh6ck44SllobmQxeHhQXy14LUVGcTV1bUEycktEU0YweHFmSEtvRlkxZF9pRU90NUdKLXZTbDBzb1lFRExzcWFzX213cVdzUWRJdjZQeldtaGVNMDFhMmtSS3hydnE3R2ZheHJoZUxNRUFQbUpfdWdPbVBRQQ?oc=5",
+                      "kind":  "補助",
+                      "source":  "經濟部中小及新創企業署",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-23",
+                      "deadline":  null,
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  2,
+                      "why":  [
+
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2026-12-29",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  null,
+                      "unsure":  null,
+                      "checked":  null
+                  },
+                  {
+                      "title":  "115年度「商業服務業系統節能專案補助」",
+                      "url":  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XRkVDcVVZcVU1SVc4ZUZXaHZpU3FzMUxxSE04Vm9PcjdWeWtxZUJMVnRjUXNLTC1ObTVjUVQtam5NYWh6ekdiQUVwXzhwbmY1OFkyY1FmMVhjSy12WnFtcg?oc=5",
+                      "kind":  "補助",
+                      "source":  "中小及新創企業署",
+                      "sourceId":  "g-sme",
+                      "official":  true,
+                      "viaNews":  true,
+                      "date":  "2026-12-31",
+                      "deadline":  "2026-08-31",
+                      "start":  null,
+                      "end":  null,
+                      "amount":  null,
+                      "eligibility":  null,
+                      "summary":  "",
+                      "score":  2,
+                      "why":  [
+                                  "中小企業／店家"
+                              ],
+                      "detailRead":  true,
+                      "attach":  false,
+                      "need":  {
+
+                               },
+                      "firstSeen":  "2027-01-02",
+                      "baseline":  false,
+                      "related":  [
+
+                                  ],
+                      "ask":  null,
+                      "tip":  "官方網站已公告 115 年度截止，下一年度還沒公布。",
+                      "unsure":  null,
+                      "checked":  "2026-12-16"
                   },
                   {
                       "title":  "【近期活動】1/15【線上】2027微型企業AI人才培育：企業教育訓練規劃與政府補助申請",
@@ -870,40 +1012,6 @@
                       "checked":  null
                   },
                   {
-                      "title":  "【創業補給站】SBIR 計畫書怎麼寫？2026 申請格式、審查重點與常見未獲推薦原因",
-                      "url":  "https://news.google.com/rss/articles/CBMickFVX3lxTFBZV2RnbmtTTGlEVXI4NHJCMXc3emhuMUF1R2U4dEtxWTE1dGpSc01tV3ZvV1lwa2FqTWJUamRXaXVLSU9FaFRpOVh5QzNmcUw1aVo5TkFCMVU1bmFlV3J1V2tLTnJ6dkhDTDNUNGxFZ0cydw?oc=5",
-                      "kind":  "補助",
-                      "source":  "新創圓夢網",
-                      "sourceId":  "g-sme",
-                      "official":  true,
-                      "viaNews":  true,
-                      "date":  "2026-12-04",
-                      "deadline":  null,
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  2,
-                      "why":  [
-
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-20",
-                      "baseline":  false,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
                       "title":  "13_預定進度及查核點變更表uEst6F.docx - SBIR",
                       "url":  "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUGtpTktQNGF1Y0FuQWhlSEdqY2gtMVM0aFg2UFpJV0xienpsbE9RV1NIUTU2cUdNcnloMGI0V0p0Q3pyVmJPajFycmU4V0ZTc3o3dmh1UEVGS2NKdjlPOFo3YjYxVVRTMVFGVFh0RUdtcjFLS3J4NFhNRVB1eGl5N0FzaHFKS0FEMWx6Y21oSVZFeTB2ZFpfS3Zrc2tQVGJTSHlqVnNZUDNxeWM4VkxRX0dkU1JjQXJnSERDZjZhdE02Y3RtUkg0U1ZkQ3lUMTAwMzl2SzBKcEJXRWVBWXkwd2dHWHRCd0FMa25YZURORVo?oc=5",
                       "kind":  "補助",
@@ -928,40 +1036,6 @@
 
                                },
                       "firstSeen":  "2026-12-27",
-                      "baseline":  false,
-                      "related":  [
-
-                                  ],
-                      "ask":  null,
-                      "tip":  null,
-                      "unsure":  null,
-                      "checked":  null
-                  },
-                  {
-                      "title":  "1結案報告繳交函稿_潛力新創i3guFR.docx - SBIR",
-                      "url":  "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQS2xwQU5BdXRZT2JUb0xuN0k2aGdpWDhuWlNqdHZRMklwMk9NNzNDQUNnYW5ycjdpRTlXNkYtRWtDQ2dTRzRRNGs5R19VU1JJQk40UFlLSnZaaENzb2MwY1ZmaXBjcVU2NnFmc1J1WnNlVWFKUzcyOFZEeTlVTnozQkdJSHlzcmh6ck44SllobmQxeHhQXy14LUVGcTV1bUEycktEU0YweHFmSEtvRlkxZF9pRU90NUdKLXZTbDBzb1lFRExzcWFzX213cVdzUWRJdjZQeldtaGVNMDFhMmtSS3hydnE3R2ZheHJoZUxNRUFQbUpfdWdPbVBRQQ?oc=5",
-                      "kind":  "補助",
-                      "source":  "經濟部中小及新創企業署",
-                      "sourceId":  "g-sme",
-                      "official":  true,
-                      "viaNews":  true,
-                      "date":  "2026-12-23",
-                      "deadline":  null,
-                      "start":  null,
-                      "end":  null,
-                      "amount":  null,
-                      "eligibility":  null,
-                      "summary":  "",
-                      "score":  2,
-                      "why":  [
-
-                              ],
-                      "detailRead":  true,
-                      "attach":  false,
-                      "need":  {
-
-                               },
-                      "firstSeen":  "2026-12-29",
                       "baseline":  false,
                       "related":  [
 
@@ -1044,30 +1118,30 @@
                       "checked":  "2026-12-16"
                   },
                   {
-                      "title":  "【新聞】桃市微型創業獎勵計畫最高補助12萬元 助攻在地青年發展專業所長",
-                      "url":  "https://youth.tycg.gov.tw/News_Content.aspx?n=5622\u0026s=1937540",
-                      "kind":  "補助",
-                      "source":  "桃園市政府青年事務局",
-                      "sourceId":  "youth",
-                      "official":  true,
+                      "title":  "2026 綠意匠心評比大賞",
+                      "url":  "http://www.bakery-roc.org.tw/pages/?Ipg=32\u0026showPg=11208",
+                      "kind":  "比賽",
+                      "source":  "糕餅公會全聯會（轉知公告）",
+                      "sourceId":  "guild-roc",
+                      "official":  false,
                       "viaNews":  false,
-                      "date":  "2026-10-30",
-                      "deadline":  "2026-12-18",
+                      "date":  null,
+                      "deadline":  "2026-09-18",
                       "start":  null,
                       "end":  null,
-                      "amount":  "最高 12萬元",
+                      "amount":  null,
                       "eligibility":  null,
-                      "summary":  "為鼓勵青年創業、實踐個人專業發展，桃園市政府青年事務局持續推動「115年桃園市微型創業獎勵計畫」，盼透過結合獎勵與專業輔導資源，協助具備創業意願的本市青年降低初期開業負擔、完善創業規劃，讓青年的夢想能落地結果。 桃園市政府青年事務局長侯佳齡表示，不同領域的專業都能成為創業的起點，從手作設計、藝術工藝到各類專業服務，只要具備相應的專業技術以及完善的創業準備，都…",
-                      "score":  3,
+                      "summary":  "【 2026 綠意匠心評比大賞｜熱烈響應！報名壓軸延長至 9/18】 感謝廣大企業的熱情支持！「2026 綠意匠心評比大賞」，收到各界超乎預期的熱烈響應與詢問，報名期限特別延長至 9 月 18 日！ 尚未完成報名的企業，請務必把握最後的黃金時間，一同展現產品設計、包裝減量與循環創新的永續實踐力！ 徵件對象 產品製造業（食品類、飲料類、化妝品類、清潔劑類）及包…",
+                      "score":  2,
                       "why":  [
-                                  "桃園"
+                                  "糕餅公會公告"
                               ],
                       "detailRead":  true,
                       "attach":  false,
                       "need":  {
 
                                },
-                      "firstSeen":  "2026-12-26",
+                      "firstSeen":  "2026-12-16",
                       "baseline":  false,
                       "related":  [
 
@@ -1112,30 +1186,30 @@
                       "checked":  null
                   },
                   {
-                      "title":  "2026 綠意匠心評比大賞",
-                      "url":  "http://www.bakery-roc.org.tw/pages/?Ipg=32\u0026showPg=11208",
-                      "kind":  "比賽",
-                      "source":  "糕餅公會全聯會（轉知公告）",
-                      "sourceId":  "guild-roc",
-                      "official":  false,
+                      "title":  "【重要公告】116年度SBIR申請系統版本更新通知",
+                      "url":  "https://www.sbir.org.tw/news/main_content?id=12480",
+                      "kind":  "補助",
+                      "source":  "經濟部 SBIR 計畫",
+                      "sourceId":  "sbir",
+                      "official":  true,
                       "viaNews":  false,
-                      "date":  null,
-                      "deadline":  "2026-09-18",
+                      "date":  "2026-12-29",
+                      "deadline":  "2027-01-01",
                       "start":  null,
                       "end":  null,
                       "amount":  null,
                       "eligibility":  null,
-                      "summary":  "【 2026 綠意匠心評比大賞｜熱烈響應！報名壓軸延長至 9/18】 感謝廣大企業的熱情支持！「2026 綠意匠心評比大賞」，收到各界超乎預期的熱烈響應與詢問，報名期限特別延長至 9 月 18 日！ 尚未完成報名的企業，請務必把握最後的黃金時間，一同展現產品設計、包裝減量與循環創新的永續實踐力！ 徵件對象 產品製造業（食品類、飲料類、化妝品類、清潔劑類）及包…",
+                      "summary":  "",
                       "score":  2,
                       "why":  [
-                                  "糕餅公會公告"
+
                               ],
                       "detailRead":  true,
                       "attach":  false,
                       "need":  {
 
                                },
-                      "firstSeen":  "2026-12-16",
+                      "firstSeen":  "2026-12-30",
                       "baseline":  false,
                       "related":  [
 
@@ -1154,7 +1228,7 @@
                         "read":  20,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "youth",
@@ -1163,7 +1237,7 @@
                         "read":  20,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "agri",
@@ -1172,7 +1246,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "sbir",
@@ -1181,7 +1255,7 @@
                         "read":  10,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "sbir-other",
@@ -1190,7 +1264,7 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "aoc",
@@ -1217,7 +1291,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "trade",
@@ -1226,7 +1300,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "trade-biz",
@@ -1235,7 +1309,7 @@
                         "read":  20,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "afa",
@@ -1253,7 +1327,7 @@
                         "read":  2,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "guild-tp",
@@ -1262,7 +1336,7 @@
                         "read":  19,
                         "kept":  1,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "guild-roc",
@@ -1271,16 +1345,16 @@
                         "read":  29,
                         "kept":  3,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-sme",
                         "name":  "中小及新創企業署（經 Google 新聞）",
                         "ok":  true,
                         "read":  100,
-                        "kept":  9,
+                        "kept":  11,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-tycg",
@@ -1289,25 +1363,25 @@
                         "read":  100,
                         "kept":  2,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-afa",
                         "name":  "農糧署米食雜糧活動（新聞）",
                         "ok":  true,
-                        "read":  31,
+                        "read":  28,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-contest",
                         "name":  "糕餅伴手禮比賽（新聞）",
                         "ok":  true,
-                        "read":  42,
+                        "read":  43,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-annual",
@@ -1316,25 +1390,25 @@
                         "read":  10,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-expo",
                         "name":  "食品烘焙展覽（新聞）",
                         "ok":  true,
-                        "read":  20,
+                        "read":  21,
                         "kept":  0,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     },
                     {
                         "id":  "g-shop",
                         "name":  "美德糕餅舖報導（新聞）",
                         "ok":  true,
-                        "read":  13,
-                        "kept":  6,
+                        "read":  14,
+                        "kept":  7,
                         "error":  null,
-                        "lastOk":  "2027-01-01T09:27:38"
+                        "lastOk":  "2027-01-02T09:19:49"
                     }
                 ],
     "laws":  [
@@ -2025,6 +2099,13 @@
              ],
     "lawNews":  [
                     {
+                        "title":  "環境部公告：預告「應回收廢棄物責任業者管理辦法」修正草案",
+                        "url":  "https://join.gov.tw/policies/gazette/metaId/170502",
+                        "date":  "2026-12-31",
+                        "org":  "環境部",
+                        "draft":  true
+                    },
+                    {
                         "title":  "環境部令：修正「限制產品過度包裝個案審查收費標準」第1條條文",
                         "url":  "https://gazette.nat.gov.tw/egFront/detail.do?metaid=170462\u0026log=detailLog",
                         "date":  "2026-12-30",
@@ -2039,15 +2120,22 @@
                         "draft":  false
                     },
                     {
-                        "title":  "預告修正「嬰兒與較大嬰兒配方食品應加標示事項」第二點草案。",
-                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31812\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
+                        "title":  "核釋食品安全衛生管理法第十六條第四款適用之範圍",
+                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31819\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
+                        "date":  "2026-12-28",
+                        "org":  "食品藥物管理署",
+                        "draft":  false
+                    },
+                    {
+                        "title":  "預告訂定「包裝食品宣稱為嬰幼兒食品之標示規定」草案",
+                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5072\u0026id=31810\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
                         "date":  "2026-12-28",
                         "org":  "食品藥物管理署",
                         "draft":  true
                     },
                     {
-                        "title":  "預告訂定「包裝食品宣稱為嬰幼兒食品之標示規定」草案",
-                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5072\u0026id=31810\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
+                        "title":  "預告修正「嬰兒與較大嬰兒配方食品應加標示事項」第二點草案。",
+                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31812\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
                         "date":  "2026-12-28",
                         "org":  "食品藥物管理署",
                         "draft":  true
@@ -2065,13 +2153,6 @@
                         "date":  "2026-12-28",
                         "org":  "食品藥物管理署",
                         "draft":  true
-                    },
-                    {
-                        "title":  "核釋食品安全衛生管理法第十六條第四款適用之範圍",
-                        "url":  "https://www.fda.gov.tw/tc/newsContent.aspx?cid=3\u0026id=31819\u0026utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=rss_subscription",
-                        "date":  "2026-12-28",
-                        "org":  "食品藥物管理署",
-                        "draft":  false
                     },
                     {
                         "title":  "環境部公告：修正「限制產品過度包裝」部分公告事項，自即日生效",
